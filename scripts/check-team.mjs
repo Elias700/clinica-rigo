@@ -22,7 +22,10 @@ for (const m of TEAM) {
   ids.add(m.id);
 
   if (!m.photoAlt.includes(m.name)) errors.push(`${who}: o alt "${m.photoAlt}" não contém o nome "${m.name}"`);
-  if (!m.whatsappMessage.includes(m.name)) errors.push(`${who}: a mensagem de WhatsApp não contém o nome`);
+  // a mensagem pode ser genérica (ex.: enfermagem), mas se citar alguém, tem de ser a própria pessoa
+  for (const other of TEAM) {
+    if (other.id !== m.id && m.whatsappMessage.includes(other.name)) errors.push(`${who}: a mensagem de WhatsApp cita outra pessoa (${other.name})`);
+  }
   for (const other of TEAM) {
     if (other.id !== m.id && m.photoAlt.includes(other.name)) errors.push(`${who}: o alt cita outra pessoa (${other.name})`);
   }

@@ -88,27 +88,26 @@ export interface LifeStage {
   id: LifeStageId;
   title: string;
   text: string;
-  /** Foto da fase (retrato padronizado da equipe ou foto da clínica). */
-  image: string;
-  imageAlt: string;
+  /** Profissional cuja foto ilustra a fase (a foto e o alt vêm de TEAM, em team.ts). */
+  memberId: string;
 }
 
 export const LIFE_STAGES: LifeStage[] = [
   {
     id: 'infancia', title: 'Infância', text: 'Os primeiros cuidados, o crescimento e as consultas de rotina, com pediatria e nutrição.',
-    image: '/equipe/adrielle-cury.webp', imageAlt: 'Retrato da Dra. Adrielle Cury',
+    memberId: 'adrielle-cury',
   },
   {
     id: 'adulta', title: 'Vida adulta', text: 'Prevenção, exames e acompanhamento para o dia a dia, com várias áreas no mesmo lugar.',
-    image: '/equipe/isabela-oliveira.webp', imageAlt: 'Retrato da Dra. Isabela Oliveira',
+    memberId: 'isabela-oliveira',
   },
   {
     id: 'trabalho', title: 'Trabalho', text: 'A saúde de quem trabalha, com medicina do trabalho e apoio às empresas.',
-    image: '/equipe/vinicius-ramos.webp', imageAlt: 'Retrato do Dr. Vinicius Ramos',
+    memberId: 'vinicius-ramos',
   },
   {
     id: 'maturidade', title: 'Maturidade', text: 'Acompanhamento próximo para viver cada fase com bem-estar.',
-    image: '/equipe/mirtes-castro.webp', imageAlt: 'Retrato da Dra. Mirtes Castro',
+    memberId: 'mirtes-castro',
   },
 ];
 

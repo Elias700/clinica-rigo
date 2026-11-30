@@ -14,7 +14,7 @@
         <ul class="us__people" role="list" aria-label="Profissionais de ultrassonografia">
           @for (m of people; track m.id; let i = $index) {
             <li class="us__person us__person--{{ i + 1 }}" appReveal>
-              <app-team-card [member]="m" place="ultrassonografia" [maskDelay]="0.1 + i * 0.12" sizes="(min-width: 1024px) 240px, 70vw" />
+              <app-team-card [member]="m" place="ultrassonografia" [maskDelay]="0.1 + i * 0.12" sizes="(min-width: 1024px) 20vw, 75vw" />
             </li>
           }
         </ul>

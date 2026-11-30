@@ -1,7 +1,18 @@
 <article class="tc" [class.tc--placeholder]="!member().photo" [attr.aria-label]="name()">
   <div class="tc__media" appImageMask [maskDelay]="maskDelay()">
-    @if (member().photo; as photo) {
-      <img [ngSrc]="photo" [alt]="member().photoAlt" fill [sizes]="sizes()" [priority]="priority()" />
+    @if (member().photoBase; as base) {
+      <img
+        class="tc__photo"
+        [src]="base + '-640.webp'"
+        [attr.srcset]="base + '-400.webp 400w, ' + base + '-640.webp 640w, ' + base + '-960.webp 960w, ' + base + '-1280.webp 1280w'"
+        [attr.sizes]="sizes()"
+        [alt]="member().photoAlt"
+        width="640"
+        height="800"
+        [attr.loading]="priority() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority() ? 'high' : null"
+        decoding="async"
+      />
     } @else {
       <div class="tc__ph" role="img" [attr.aria-label]="'Iniciais de ' + name()">
         <span aria-hidden="true">{{ initials() }}</span>

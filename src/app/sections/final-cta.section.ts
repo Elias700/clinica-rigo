@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../core/animations/reveal.directive';
 import { SplitTextDirective } from '../core/animations/split-text.directive';
 import { MagneticDirective } from '../core/animations/interaction.directives';
@@ -14,7 +13,7 @@ const ART = ['nathalia-rigo', 'anderson-barreto', 'larley-araujo'];
 /** CTA final de impacto. O fio do cuidado termina aqui (data-thread="end" no botão). */
 @Component({
   selector: 'app-final-cta',
-  imports: [NgOptimizedImage, RevealDirective, SplitTextDirective, MagneticDirective, ImageMaskDirective, ParallaxDirective, WhatsappButtonComponent, AvatarStackComponent],
+  imports: [RevealDirective, SplitTextDirective, MagneticDirective, ImageMaskDirective, ParallaxDirective, WhatsappButtonComponent, AvatarStackComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section section--dark grain final" id="contato" data-fab-hide aria-labelledby="final-title">
@@ -41,7 +40,7 @@ const ART = ['nathalia-rigo', 'anderson-barreto', 'larley-araujo'];
           @for (m of art; track m.id; let i = $index) {
             <div class="final__wrap final__wrap--{{ i + 1 }}" [appParallax]="6 + i * 4">
               <figure class="final__arch" appImageMask [maskDelay]="i * 0.12">
-                <img [ngSrc]="m.photo!" alt="" fill sizes="(min-width: 1024px) 240px, 40vw" />
+                <img [src]="m.photoBase + '-640.webp'" [attr.srcset]="m.photoBase + '-400.webp 400w, ' + m.photoBase + '-640.webp 640w, ' + m.photoBase + '-960.webp 960w, ' + m.photoBase + '-1280.webp 1280w'" sizes="(min-width: 1024px) 18vw, 40vw" alt="" width="640" height="800" loading="lazy" decoding="async" />
               </figure>
             </div>
           }
@@ -85,7 +84,7 @@ const ART = ['nathalia-rigo', 'anderson-barreto', 'larley-araujo'];
       background: radial-gradient(120% 90% at 50% 100%, #a9b8b0 0%, var(--color-sage-soft) 55%, #dfe5df 100%);
       box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
     }
-    .final__arch img { object-fit: cover; object-position: 50% 0%; }
+    .final__arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
     @media (max-width: 639px) {
       .final__art { min-height: 300px; }
     }
@@ -93,5 +92,5 @@ const ART = ['nathalia-rigo', 'anderson-barreto', 'larley-araujo'];
 })
 export class FinalCtaSection {
   protected readonly team = ACTIVE_TEAM;
-  protected readonly art = ART.map(memberById).filter((m): m is TeamMember => !!m?.photo);
+  protected readonly art = ART.map(memberById).filter((m): m is TeamMember => !!m?.photoBase);
 }

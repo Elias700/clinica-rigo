@@ -11,7 +11,8 @@
     "images": "node --experimental-strip-types --no-warnings scripts/process-images.mjs",
     "photos": "node --experimental-strip-types --no-warnings scripts/team-photo-map.mjs",
     "test:team": "node --experimental-strip-types --no-warnings scripts/check-team.mjs",
-    "prebuild": "npm run test:team",
+    "test:photos": "node --experimental-strip-types --no-warnings scripts/check-team-photos.mjs",
+    "prebuild": "npm run test:team && npm run test:photos",
     "seo:launch": "node scripts/seo-launch.mjs"
   },
   "private": true,

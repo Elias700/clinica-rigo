@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { TeamUiService } from '../core/team-ui.service';
 import { fullName, initials, registry, shortName } from '../core/data/team';
 import { SPECIALTIES } from '../core/data/specialties';
@@ -14,7 +13,7 @@ import { IconComponent } from './icon.component';
  */
 @Component({
   selector: 'app-profile-drawer',
-  imports: [NgOptimizedImage, WhatsappButtonComponent, SpecialtyIconComponent, IconComponent],
+  imports: [WhatsappButtonComponent, SpecialtyIconComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog #dlg class="pd" aria-labelledby="pd-name" (cancel)="onCancel($event)" (click)="onBackdrop($event)">
@@ -25,8 +24,9 @@ import { IconComponent } from './icon.component';
           </button>
 
           <div class="pd__photo">
-            @if (m.photo) {
-              <img [ngSrc]="m.photo" [alt]="m.photoAlt" fill sizes="(min-width: 768px) 440px, 100vw" />
+            @if (m.photoBase) {
+              <img [src]="m.photoBase + '-640.webp'" [attr.srcset]="m.photoBase + '-400.webp 400w, ' + m.photoBase + '-640.webp 640w, ' + m.photoBase + '-960.webp 960w, ' + m.photoBase + '-1280.webp 1280w'"
+                sizes="(min-width: 768px) 34vw, 100vw" [alt]="m.photoAlt" width="640" height="800" decoding="async" />
             } @else {
               <div class="pd__ph" role="img" [attr.aria-label]="'Iniciais de ' + name()"><span aria-hidden="true">{{ ini() }}</span></div>
             }

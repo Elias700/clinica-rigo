@@ -12,8 +12,8 @@ import { TeamMember, fullName, initials } from '../core/data/team';
     <span class="stack" role="img" [attr.aria-label]="label()" [style.--av]="size() + 'px'">
       @for (m of shown(); track m.id) {
         <span class="av" aria-hidden="true">
-          @if (m.photo) {
-            <img [src]="face(m)" alt="" [width]="size()" [height]="size()" loading="lazy" decoding="async" />
+          @if (m.face) {
+            <img [src]="m.face" alt="" [width]="size()" [height]="size()" loading="lazy" decoding="async" />
           } @else {
             <span class="av__ini">{{ ini(m) }}</span>
           }
@@ -52,10 +52,6 @@ export class AvatarStackComponent {
   protected readonly shown = computed(() => this.members().slice(0, this.max()));
   protected readonly rest = computed(() => Math.max(0, this.members().length - this.max()));
   protected readonly label = computed(() => this.members().map(fullName).join(', '));
-
-  protected face(m: TeamMember): string {
-    return (m.photo as string).replace(/\.webp$/, '-face.webp');
-  }
 
   protected ini(m: TeamMember): string {
     return initials(m);

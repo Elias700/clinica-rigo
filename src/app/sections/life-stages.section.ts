@@ -6,7 +6,7 @@ import { SplitTextDirective } from '../core/animations/split-text.directive';
 import { ImageMaskDirective } from '../core/animations/media.directives';
 import { MQ_DESKTOP, ScrollAnimationService } from '../core/animations/scroll-animation.service';
 import { LIFE_STAGES, Specialty, specialtiesForStage } from '../core/data/specialties';
-import { ACTIVE_TEAM } from '../core/data/team';
+import { ACTIVE_TEAM, memberById } from '../core/data/team';
 import { TeamUiService } from '../core/team-ui.service';
 import { AvatarStackComponent } from '../shared/avatar-stack.component';
 
@@ -29,7 +29,8 @@ export class LifeStagesSection {
   protected readonly stages = LIFE_STAGES.map((s) => {
     const areas = specialtiesForStage(s.id);
     const people = ACTIVE_TEAM.filter((m) => m.areas.some((a) => areas.some((x) => x.id === a)));
-    return { ...s, areas, people };
+    const member = memberById(s.memberId);
+    return { ...s, areas, people, image: member?.photo ?? null, imageAlt: member?.photoAlt ?? '' };
   });
 
   constructor() {

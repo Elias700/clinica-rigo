@@ -17,7 +17,9 @@
           <li class="stage">
             <span class="stage__dot" aria-hidden="true"></span>
             <div class="stage__media" appImageMask [maskDelay]="i * 0.08">
-              <img [ngSrc]="s.image" [alt]="s.imageAlt" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 30vw" />
+              @if (s.image) {
+                <img [ngSrc]="s.image" [alt]="s.imageAlt" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 30vw" />
+              }
               <span class="stage__num" aria-hidden="true">0{{ i + 1 }}</span>
             </div>
             <div class="stage__body">

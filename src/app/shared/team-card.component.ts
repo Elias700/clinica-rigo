@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { ImageMaskDirective } from '../core/animations/media.directives';
 import { TeamMember, fullName, initials, registry, shortName } from '../core/data/team';
 import { TeamUiService } from '../core/team-ui.service';
@@ -14,7 +13,7 @@ import { IconComponent } from './icon.component';
  */
 @Component({
   selector: 'app-team-card',
-  imports: [NgOptimizedImage, ImageMaskDirective, WhatsappButtonComponent, IconComponent],
+  imports: [ImageMaskDirective, WhatsappButtonComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './team-card.component.html',
   styleUrl: './team-card.component.scss',
@@ -24,7 +23,7 @@ export class TeamCardComponent {
 
   readonly member = input.required<TeamMember>();
   readonly priority = input(false);
-  readonly sizes = input('(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 82vw');
+  readonly sizes = input('(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 90vw');
   /** Nível do título (h3 dentro da seção da equipe). */
   readonly headingLevel = input<2 | 3>(3);
   readonly showProfile = input(true);
