@@ -1,25 +1,36 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { gsap } from 'gsap';
-import { MQ_DESKTOP, ScrollAnimationService } from '../core/animations/scroll-animation.service';
 import { RevealDirective } from '../core/animations/reveal.directive';
 import { SplitTextDirective } from '../core/animations/split-text.directive';
-import { LIFE_STAGES, specialtiesForStage } from '../core/data/specialties';
+import { ImageMaskDirective } from '../core/animations/media.directives';
+import { MQ_DESKTOP, ScrollAnimationService } from '../core/animations/scroll-animation.service';
+import { LIFE_STAGES, Specialty, specialtiesForStage } from '../core/data/specialties';
+import { ACTIVE_TEAM } from '../core/data/team';
+import { TeamUiService } from '../core/team-ui.service';
+import { AvatarStackComponent } from '../shared/avatar-stack.component';
 
 /**
- * "Cuidado em todas as fases da vida".
- * Desktop: pin curto (≤ 130% da tela) em que o fio conecta os 4 momentos (scrub).
- * Celular: linha do tempo vertical, sem pin.
+ * Fases da vida. SEM pin (o pin com position: fixed era o que repetia a seção nos prints de página
+ * inteira): a linha que liga as fases se desenha conforme a rolagem, e cada fase entra em reveal.
+ * Os chips de área levam ao filtro da equipe.
  */
 @Component({
   selector: 'app-life-stages',
-  imports: [RevealDirective, SplitTextDirective],
+  imports: [NgOptimizedImage, RevealDirective, SplitTextDirective, ImageMaskDirective, AvatarStackComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './life-stages.section.html',
   styleUrl: './life-stages.section.scss',
 })
 export class LifeStagesSection {
-  protected readonly stages = LIFE_STAGES.map((s) => ({ ...s, items: specialtiesForStage(s.id).map((x) => x.name) }));
+  private readonly ui = inject(TeamUiService);
   private readonly root = viewChild.required<ElementRef<HTMLElement>>('root');
+
+  protected readonly stages = LIFE_STAGES.map((s) => {
+    const areas = specialtiesForStage(s.id);
+    const people = ACTIVE_TEAM.filter((m) => m.areas.some((a) => areas.some((x) => x.id === a)));
+    return { ...s, areas, people };
+  });
 
   constructor() {
     const anim = inject(ScrollAnimationService);
@@ -30,35 +41,23 @@ export class LifeStagesSection {
         const el = this.root().nativeElement;
         ctx = gsap.context(() => {
           const mm = gsap.matchMedia();
-          mm.add(`${MQ_DESKTOP} and (min-height: 640px)`, () => {
-            const line = el.querySelector<SVGPathElement>('.stages__line path')!;
-            const len = line.getTotalLength();
-            const stages = gsap.utils.toArray<HTMLElement>('.stage', el);
-            gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
-            gsap.set(stages, { opacity: 0.28 });
-            gsap.set(el.querySelectorAll('.stage__dot'), { scale: 0.4 });
-
-            const tl = gsap.timeline({
-              defaults: { ease: 'none' },
-              scrollTrigger: { trigger: el, start: 'top top', end: '+=130%', pin: true, scrub: 0.6, anticipatePin: 1 },
-            });
-            tl.to(line, { strokeDashoffset: 0, duration: stages.length }, 0);
-            stages.forEach((s, i) => {
-              tl.to(s, { opacity: 1, duration: 0.4, ease: 'out' }, i * 0.9 + 0.05);
-              tl.to(s.querySelector('.stage__dot'), { scale: 1, duration: 0.4, ease: 'out' }, i * 0.9 + 0.05);
-            });
-            // a seção hidrata ao entrar na tela (@defer): o pin muda a altura da página,
-            // então os gatilhos abaixo e o fio do cuidado precisam ser recalculados
-            if (document.readyState === 'complete') anim.refresh();
-          });
-          mm.add('(max-width: 1023px), (max-height: 639px)', () => {
-            gsap.utils.toArray<HTMLElement>('.stage', el).forEach((s) => {
-              gsap.from(s, { opacity: 0, y: 28, duration: 0.7, ease: 'out', clearProps: 'transform', scrollTrigger: { trigger: s, start: 'top 88%', once: true } });
+          mm.add(MQ_DESKTOP, () => {
+            const line = el.querySelector<SVGPathElement>('.stages__line path');
+            if (!line) return;
+            gsap.fromTo(line, { strokeDasharray: 1, strokeDashoffset: 1 }, {
+              strokeDashoffset: 0,
+              ease: 'none',
+              scrollTrigger: { trigger: el.querySelector('.stages__list'), start: 'top 85%', end: 'bottom 60%', scrub: 0.6 },
             });
           });
         }, el);
       });
     });
     inject(DestroyRef).onDestroy(() => ctx?.revert());
+  }
+
+  protected pick(area: Specialty, ev: Event): void {
+    ev.preventDefault();
+    this.ui.filter(area.id, { scroll: true });
   }
 }

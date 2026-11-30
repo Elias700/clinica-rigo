@@ -62,3 +62,18 @@ export class OrganicMaskDirective extends AnimDirective {
     if (img) gsap.fromTo(img, { scale: 1.2 }, { scale: 1, duration: DUR.l + 0.5, ease: 'out', scrollTrigger: st, clearProps: 'transform' });
   }
 }
+
+/** Ícones de linha que se desenham ao entrar na tela (traços com pathLength="1"). */
+@Directive({ selector: '[appDraw]' })
+export class DrawDirective extends AnimDirective {
+  readonly drawDelay = input(0);
+
+  protected setup(): void {
+    const paths = this.host.querySelectorAll('path, circle, rect');
+    if (!paths.length) return;
+    gsap.fromTo(paths, { strokeDasharray: 1, strokeDashoffset: 1 }, {
+      strokeDashoffset: 0, duration: 1.2, ease: 'inOut', stagger: 0.12, delay: this.drawDelay(),
+      scrollTrigger: { trigger: this.host, start: 'top 88%', once: true },
+    });
+  }
+}

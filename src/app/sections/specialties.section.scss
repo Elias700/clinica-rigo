@@ -1,24 +1,20 @@
 .specialties {
-  overflow: clip;
+  overflow: hidden;
+  background: var(--color-bg);
 }
 
-.specialties__head {
-  display: grid;
-  gap: var(--space-m);
-  align-items: end;
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 1.2fr 1fr;
-  }
+.specialties__blob {
+  top: 30%;
+  left: -14%;
+  width: min(620px, 80vw);
+  height: min(620px, 80vw);
 }
 
-.specialties__intro {
-  max-width: 38ch;
-}
-
-// ---------- Marquee ----------
+// ---------- Faixa de nomes ----------
 .marquee {
-  margin-block: var(--space-xl) var(--space-l);
+  position: relative;
+  z-index: 1;
+  margin-block: var(--space-m) var(--space-l);
   overflow: hidden;
   border-block: 1px solid var(--color-line);
   padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
@@ -55,105 +51,180 @@
   background: var(--color-gold);
 }
 
-// ---------- Cards ----------
-.grid {
+// ---------- Grid ----------
+.sp-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: var(--space-s);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.875rem, 0.6rem + 0.8vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-m);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.sp-card {
+.sp {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
-  border-radius: var(--radius-l);
+  gap: 0.6rem;
+  padding: clamp(1.375rem, 1.1rem + 0.8vw, 2rem);
+  border-radius: 24px;
   background: var(--color-white);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
-  isolation: isolate;
   transition: transform var(--dur-m) var(--ease-out), box-shadow var(--dur-m) var(--ease-out);
 
-  // brilho dourado no hover
-  &::before {
+  &::after {
     content: '';
     position: absolute;
-    inset: -40%;
-    z-index: -1;
-    background: radial-gradient(circle at var(--gx, 80%) var(--gy, 0%), rgba(208, 195, 150, 0.45), transparent 45%);
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--color-gold);
     opacity: 0;
+    pointer-events: none;
     transition: opacity var(--dur-m) var(--ease-out);
   }
+}
 
-  @media (min-width: 1024px) {
-    &.sp-card--offset {
-      margin-top: var(--space-l);
-      margin-bottom: calc(var(--space-l) * -1);
-    }
+.sp--featured {
+  @media (min-width: 640px) {
+    grid-column: span 2;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover,
-    &:focus-within {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lift);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(201, 211, 205, 0.55), rgba(201, 211, 205, 0) 60%),
+    var(--color-white);
 
-      &::before {
-        opacity: 1;
-      }
+  .sp__name {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  }
 
-      .sp-card__icon {
-        background: var(--color-sage);
-        color: var(--color-ink);
-      }
-
-      ::ng-deep .sp-icon * {
-        animation: draw 0.9s var(--ease-out) both;
-      }
-    }
+  .sp__text {
+    max-width: 34rem;
+    font-size: 1.0625rem;
   }
 }
 
-.sp-card__icon {
+.sp__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.sp__icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 6px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: var(--color-sage-mist);
+  background: var(--color-mist);
   color: var(--color-sage-deep);
   transition: background-color var(--dur-m) var(--ease-out), color var(--dur-m) var(--ease-out);
+
+  ::ng-deep svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  ::ng-deep path,
+  ::ng-deep circle,
+  ::ng-deep rect {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
 }
 
-.sp-card__name {
+.sp__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-sage-deep);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.sp__name {
   font-family: var(--font-display);
-  font-size: var(--fs-h3);
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
   font-weight: 400;
   line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-.sp-card__text {
+.sp__text {
   flex: 1;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(46, 58, 52, 0.8);
 }
 
-.sp-card__cta {
-  margin-top: 10px;
+.sp__people {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+
+  &:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.sp__cta {
+  margin-top: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .sp__icon {
+      background: var(--color-sage-deep);
+      color: var(--color-bg);
+
+      ::ng-deep path,
+      ::ng-deep circle,
+      ::ng-deep rect {
+        animation: draw 1s var(--ease-out) both;
+      }
+    }
+  }
 }
 
 @keyframes draw {
   from {
-    stroke-dasharray: 1;
     stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
   }
 }

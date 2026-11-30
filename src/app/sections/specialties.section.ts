@@ -1,23 +1,36 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RevealDirective } from '../core/animations/reveal.directive';
 import { SplitTextDirective } from '../core/animations/split-text.directive';
 import { MarqueeDirective } from '../core/animations/interaction.directives';
-import { VISIBLE_SPECIALTIES } from '../core/data/specialties';
+import { SPECIALTIES, Specialty } from '../core/data/specialties';
+import { TeamMember, fullName, membersOfArea } from '../core/data/team';
+import { TeamUiService } from '../core/team-ui.service';
 import { SpecialtyIconComponent } from '../shared/specialty-icon.component';
 import { WhatsappButtonComponent } from '../shared/whatsapp-button.component';
+import { AvatarStackComponent } from '../shared/avatar-stack.component';
+import { IconComponent } from '../shared/icon.component';
+import { WhatsappService } from '../core/contact/whatsapp.service';
 
-/**
- * Áreas de atendimento como serviços da clínica (AGENTS.md 6.3):
- * nenhum card cita um médico; as áreas ocultas ficam fora (specialties.ts → visible: false).
- */
 @Component({
   selector: 'app-specialties',
-  imports: [RevealDirective, SplitTextDirective, MarqueeDirective, SpecialtyIconComponent, WhatsappButtonComponent],
+  imports: [RevealDirective, SplitTextDirective, MarqueeDirective, SpecialtyIconComponent, WhatsappButtonComponent, AvatarStackComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './specialties.section.html',
   styleUrl: './specialties.section.scss',
 })
 export class SpecialtiesSection {
-  protected readonly items = VISIBLE_SPECIALTIES;
-  protected readonly names = VISIBLE_SPECIALTIES.map((s) => s.name);
+  private readonly ui = inject(TeamUiService);
+
+  private readonly wa = inject(WhatsappService);
+  protected readonly items = SPECIALTIES.map((s) => ({ s, people: membersOfArea(s.id), ctx: this.wa.areaContext(s) }));
+  protected readonly names = SPECIALTIES.map((s) => s.name);
+
+  protected who(people: TeamMember[]): string {
+    return people.length === 1 ? fullName(people[0]) : `${people.length} profissionais`;
+  }
+
+  protected showTeam(s: Specialty, ev: Event): void {
+    ev.preventDefault();
+    this.ui.filter(s.id, { scroll: true });
+  }
 }

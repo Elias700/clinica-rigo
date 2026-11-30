@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RevealDirective } from '../core/animations/reveal.directive';
 import { SplitTextDirective } from '../core/animations/split-text.directive';
 import { buildFaq } from '../core/data/faq';
+import { WhatsappButtonComponent } from '../shared/whatsapp-button.component';
 
 /**
  * FAQ em <details> nativo: acessível por teclado e leitor de tela,
@@ -9,13 +10,20 @@ import { buildFaq } from '../core/data/faq';
  */
 @Component({
   selector: 'app-faq',
-  imports: [RevealDirective, SplitTextDirective],
+  imports: [RevealDirective, SplitTextDirective, WhatsappButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section faq" id="duvidas" data-thread="right" aria-labelledby="duvidas-title">
+    <section class="section section--white faq" id="duvidas" data-thread="left" aria-labelledby="duvidas-title">
       <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
       <div class="container faq__grid">
-        <h2 id="duvidas-title" class="h2" appSplitText>Dúvidas <em>frequentes</em></h2>
+        <div class="faq__side">
+          <h2 id="duvidas-title" class="h2" appSplitText>Dúvidas <em>frequentes</em></h2>
+          <div class="faq__help" appReveal>
+            <p class="faq__help-title">Não encontrou a sua dúvida?</p>
+            <p>A nossa equipe responde pelo WhatsApp e ajuda a escolher o atendimento certo.</p>
+            <app-whatsapp-button place="duvidas" label="Falar com a equipe" size="sm" />
+          </div>
+        </div>
         <div class="faq__list" appReveal="children" [revealStagger]="0.05">
           @for (f of items; track f.q; let i = $index) {
             <details class="qa" [attr.name]="'faq'">
@@ -32,8 +40,12 @@ import { buildFaq } from '../core/data/faq';
   `,
   styles: `
     .faq__grid { display: grid; gap: var(--space-l); }
-    @media (min-width: 1024px) { .faq__grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; } .faq__grid .h2 { position: sticky; top: calc(var(--header-h) + 32px); } }
+    @media (min-width: 1024px) { .faq__grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; } .faq__side { position: sticky; top: calc(var(--header-h) + 32px); } }
     .faq__grid .h2 em { color: var(--color-sage-deep); }
+    .faq__side { display: grid; gap: var(--space-l); align-content: start; }
+    .faq__help { display: grid; gap: 0.6rem; justify-items: start; max-width: 26rem; padding: 1.5rem; border-radius: 24px; background: var(--color-mist); }
+    .faq__help-title { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; }
+    .faq__help p:not(.faq__help-title) { font-size: 1rem; color: rgba(46, 58, 52, 0.82); }
     .faq__list { border-top: 1px solid var(--color-line); }
     .qa { border-bottom: 1px solid var(--color-line); interpolate-size: allow-keywords; }
     .qa::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease-out), content-visibility 0.45s allow-discrete; }

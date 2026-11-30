@@ -1,0 +1,59 @@
+<section class="section us" id="exames" data-thread="right" aria-labelledby="exames-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <span class="blob blob--sage us__blob" aria-hidden="true"></span>
+
+  <div class="container us__grid">
+    <div class="us__media">
+      <div class="us__photo" [appParallax]="6">
+        <figure appOrganicMask maskOrigin="50% 40%">
+          <img ngSrc="/clinica/consultorio.webp" alt="Sala de atendimento da clínica, com maca, bancada e nichos de madeira em arco"
+            fill sizes="(min-width: 1024px) 26vw, 70vw" />
+        </figure>
+      </div>
+      @if (people.length) {
+        <ul class="us__people" role="list" aria-label="Profissionais de ultrassonografia">
+          @for (m of people; track m.id; let i = $index) {
+            <li class="us__person us__person--{{ i + 1 }}" appReveal>
+              <app-team-card [member]="m" place="ultrassonografia" [maskDelay]="0.1 + i * 0.12" sizes="(min-width: 1024px) 240px, 70vw" />
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="us__text">
+      <h2 id="exames-title" class="h2" appSplitText>Exames de <em>ultrassonografia</em></h2>
+      <p class="lead" appReveal>
+        A ultrassonografia é um exame de imagem realizado aqui mesmo, na clínica, com orientação de preparo antes do
+        exame e atendimento atencioso do começo ao fim.
+      </p>
+      @if (people.length) {
+        <p class="us__team" appReveal>{{ teamSentence }} A ecocardiografia é o ultrassom do coração.</p>
+      }
+
+      @if (exams.length) {
+        <ul class="us__exams" role="list" appReveal="children">
+          @for (e of exams; track e) {
+            <li class="chip">{{ e }}</li>
+          }
+        </ul>
+      }
+
+      <ol class="us__steps" role="list" appReveal="children" [revealStagger]="0.1">
+        @for (s of steps; track s.title; let i = $index) {
+          <li>
+            <span class="us__icon" appDraw [drawDelay]="i * 0.15"><app-icon [name]="s.icon" [size]="24" /></span>
+            <span class="us__step">
+              <strong>{{ s.title }}</strong>
+              <span>{{ s.text }}</span>
+            </span>
+          </li>
+        }
+      </ol>
+
+      <div class="us__cta" appReveal>
+        <app-whatsapp-button [context]="{ kind: 'ultrasound' }" label="Agendar exame" place="ultrassonografia" size="lg" />
+      </div>
+    </div>
+  </div>
+</section>

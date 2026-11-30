@@ -1,0 +1,60 @@
+<section class="section section--dark grain occ" id="empresas" data-thread="left" aria-labelledby="empresas-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <span class="occ__ring" aria-hidden="true"></span>
+
+  <div class="container occ__grid">
+    <div class="occ__main">
+      <h2 id="empresas-title" class="h2" appSplitText>Saúde ocupacional para a <em>sua empresa</em></h2>
+      <span class="occ__rule" appReveal="line" aria-hidden="true"></span>
+      <div class="occ__text" appReveal>
+        <p>
+          Cuidar da saúde de quem trabalha é cuidar do dia a dia da empresa. Na clínica, a medicina do trabalho
+          acompanha a saúde dos colaboradores com o mesmo cuidado e a mesma escuta que oferecemos a cada paciente.
+        </p>
+        <p>
+          Fale com a nossa equipe para entender como podemos apoiar a sua empresa e organizar o atendimento
+          da sua equipe em Piatã.
+        </p>
+      </div>
+
+      @if (services.length) {
+        <ul class="occ__list" role="list" appReveal="children">
+          @for (s of services; track s) {
+            <li><app-icon name="check" [size]="18" /> {{ s }}</li>
+          }
+        </ul>
+      }
+
+      <div class="occ__cta" appReveal>
+        <span appMagnetic class="occ__magnet">
+          <app-whatsapp-button [context]="{ kind: 'companies' }" label="Atendimento para empresas" place="empresas" variant="light" size="lg" />
+        </span>
+      </div>
+    </div>
+
+    <div class="occ__art">
+      <div class="occ__photo" [appParallax]="8">
+        <figure appImageMask>
+          <img ngSrc="/clinica/consultorio.webp" alt="Consultório da clínica" fill sizes="(min-width: 1024px) 24vw, 60vw" />
+        </figure>
+      </div>
+      @if (doctor) {
+        <div class="occ__card" appReveal>
+          <app-team-card [member]="doctor" place="empresas" sizes="(min-width: 1024px) 280px, 70vw" />
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="occ__benefits" role="list" appReveal="children" [revealStagger]="0.1">
+      @for (b of benefits; track b.title; let i = $index) {
+        <li>
+          <span class="occ__icon" appDraw [drawDelay]="i * 0.15"><app-icon [name]="b.icon" [size]="30" /></span>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

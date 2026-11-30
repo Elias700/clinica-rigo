@@ -7,6 +7,7 @@ export type WhatsappContext =
   | { kind: 'professional'; message: string }
   | { kind: 'companies' }
   | { kind: 'ultrasound' }
+  | { kind: 'nursing' }
   | { kind: 'custom'; message: string };
 
 /**
@@ -29,9 +30,18 @@ export class WhatsappService {
         return m.companies;
       case 'ultrasound':
         return m.ultrasound;
+      case 'nursing':
+        return m.nursing;
       default:
         return m.default;
     }
+  }
+
+  /** Mensagem certa para cada área: exames (ultrassonografia), enfermagem ou consulta da especialidade. */
+  areaContext(area: { id: string; name: string }): WhatsappContext {
+    if (area.id === 'ultrassonografia') return { kind: 'ultrasound' };
+    if (area.id === 'enfermagem') return { kind: 'nursing' };
+    return { kind: 'specialty', specialty: area.name };
   }
 
   link(ctx: WhatsappContext = { kind: 'default' }): string {

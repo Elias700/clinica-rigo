@@ -1,11 +1,14 @@
 <section class="section specialties" id="especialidades" data-thread="right" aria-labelledby="especialidades-title">
   <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <span class="blob blob--gold specialties__blob" aria-hidden="true"></span>
 
-  <div class="container specialties__head">
-    <h2 id="especialidades-title" class="h2" appSplitText>Áreas de atendimento</h2>
-    <p class="lead specialties__intro" appReveal>
-      Consultas e exames num só lugar, em Piatã. Escolha a área e agende pelo WhatsApp.
-    </p>
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="especialidades-title" class="h2" appSplitText>Áreas de <em>atendimento</em></h2>
+      <p class="lead" appReveal>
+        Consultas e exames num só lugar, em Piatã. Escolha a área, conheça quem atende e agende pelo WhatsApp.
+      </p>
+    </div>
   </div>
 
   <!-- Faixa com os nomes, reagindo à velocidade da rolagem -->
@@ -23,19 +26,31 @@
   </div>
 
   <div class="container">
-    <ul class="grid" role="list" appReveal="children" [revealStagger]="0.06">
-      @for (s of items; track s.id; let i = $index) {
-        <li class="sp-card" [class.sp-card--offset]="i % 3 === 1">
-          <span class="sp-card__icon"><app-specialty-icon [name]="s.icon" /></span>
-          <h3 class="sp-card__name">{{ s.name }}</h3>
-          <p class="sp-card__text">{{ s.description }}</p>
-          <div class="sp-card__cta">
+    <ul class="sp-grid" role="list" appReveal="children" [revealStagger]="0.06">
+      @for (x of items; track x.s.id) {
+        <li class="sp" [class.sp--featured]="x.s.featured">
+          <div class="sp__top">
+            <span class="sp__icon"><app-specialty-icon [name]="x.s.icon" /></span>
+            @if (x.s.anchor) {
+              <a class="sp__more" [href]="x.s.anchor">Saiba mais <app-icon name="arrow-right" [size]="16" /></a>
+            }
+          </div>
+          <h3 class="sp__name">{{ x.s.name }}</h3>
+          <p class="sp__text">{{ x.s.description }}</p>
+
+          <a class="sp__people" href="#equipe" (click)="showTeam(x.s, $event)"
+            [attr.aria-label]="'Ver ' + who(x.people) + ' de ' + x.s.name.toLowerCase() + ' na equipe'">
+            <app-avatar-stack [members]="x.people" [size]="34" />
+            <span>{{ who(x.people) }}</span>
+          </a>
+
+          <div class="sp__cta">
             <app-whatsapp-button
-              [context]="{ kind: 'specialty', specialty: s.name }"
+              [context]="x.ctx"
               label="Agendar"
-              [ariaLabel]="'Agendar ' + s.name.toLowerCase() + ' pelo WhatsApp (abre em nova aba)'"
-              place="especialidade"
-              variant="ghost"
+              [ariaLabel]="'Agendar ' + x.s.name.toLowerCase() + ' pelo WhatsApp (abre em nova aba)'"
+              [place]="'especialidade-' + x.s.id"
+              [variant]="x.s.featured ? 'primary' : 'ghost'"
               size="sm"
             />
           </div>

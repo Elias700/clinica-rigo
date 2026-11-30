@@ -33,6 +33,8 @@ export const CLINIC = {
   phone: '',
   /** TODO: URL do Instagram. */
   instagram: '',
+  /** URL do Facebook (opcional). */
+  facebook: '',
   /** TODO: convênios aceitos. */
   insurances: [] as string[],
   /** TODO: obrigatório na publicidade (Res. CFM 2.336/2023). */
@@ -56,6 +58,7 @@ export const WHATSAPP = {
     professional: 'Olá! Gostaria de agendar uma consulta com {profissional}.',
     companies: 'Olá! Sou de uma empresa e gostaria de informações sobre medicina do trabalho.',
     ultrasound: `Olá! Gostaria de informações sobre os exames de ultrassonografia da ${SITE.name}.`,
+    nursing: `Olá! Vim pelo site da ${SITE.name} e gostaria de falar com a equipe de enfermagem.`,
   },
 };
 
@@ -73,9 +76,10 @@ export const CONTACT_FORM = {
 export const NAV_LINKS = [
   { label: 'Especialidades', href: '#especialidades' },
   { label: 'Equipe', href: '#equipe' },
-  { label: 'Para empresas', href: '#empresas' },
+  { label: 'Exames', href: '#exames' },
+  { label: 'Empresas', href: '#empresas' },
   { label: 'Localização', href: '#localizacao' },
-  { label: 'Dúvidas', href: '#duvidas' },
+  { label: 'Contato', href: '#fale-conosco' },
 ] as const;
 
 /** Pendências de publicação (avisadas no console em desenvolvimento, nunca na tela). */
