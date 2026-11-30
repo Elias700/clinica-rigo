@@ -10,6 +10,7 @@ Documentos de apoio: [docs/](docs/) (análise do clone, mapeamento da equipe, cu
 | `npm start` | Servidor de desenvolvimento em `http://localhost:4200` |
 | `npm run build` | Build de produção (roda antes o teste da equipe) |
 | `npm run serve:ssr:clinica-rigo-rigno` | Sobe o build (`PORT=4000` por padrão) |
+| `npm run photos` | Lista as imagens de `public/` e mostra qual foto ficou com cada profissional |
 | `npm run images` | Regera fotos da equipe, logos, favicons e imagem de compartilhamento |
 | `npm run test:team` | Confere foto ↔ profissional, nomes, RQE (bloqueia o build se falhar) |
 | `npm run seo:launch -- https://dominio` | Prepara o lançamento (ver abaixo) |
@@ -28,17 +29,23 @@ Arquivo: `src/app/core/data/site-content.ts`, objeto `WHATSAPP`.
 
 Arquivo: `src/app/core/data/team.ts`. Cada pessoa tem:
 
-- `name`, `title` (`'Dra.'`, `'Dr.'` ou `''` para quem não é médico), `profession`, `council` (ex.: `'CRM-BA 12345'`);
-- `rqe` **e** `rqeSpecialty`: a especialidade médica só aparece no site quando os dois estão preenchidos (regra do CFM);
-- `whatsappMessage`, `order` (ordem no grid) e `enabled` (`false` esconde sem apagar).
+- `name`, `title` (`'Dra.'`, `'Dr.'` ou `''` para quem não é médico);
+- `area`: o texto do card (nome da área, ex.: `'Dermatologia'`) e `areas`: em quais filtros a pessoa aparece;
+- `council`: registro com UF (`'CRM-BA 12345'`, `'CRN 12345'`, `'COREN-BA 12345'`);
+- `rqe`, `bio`, `whatsappMessage`, `order` (ordem no grid) e `enabled` (`false` esconde sem apagar).
 
-**Trocar ou adicionar foto** (a troca de foto entre profissionais é o pior erro possível):
+### Adicionar ou trocar uma foto
 
-1. Coloque o retrato em `public/` com o nome da pessoa no arquivo, ex.: `dra.lara-rigno.png`.
-2. Em `scripts/team-photo-map.mjs`, adicione `'lara-rigno': 'dra.lara-rigno.png'`.
-3. Rode `npm run images`.
-4. Em `team.ts`, ponha `photo: '/equipe/lara-rigno.webp'`.
-5. Rode `npm run test:team`. Ele recusa a foto se o nome do arquivo não bater com o nome da pessoa.
+1. Coloque o retrato em `public/` com o **nome e o sobrenome** da pessoa no nome do arquivo. Ex.: `cindy-matos.png` (PNG com fundo transparente, como os demais).
+2. Rode `npm run photos` e confira se a pessoa aparece como ✅ associada.
+3. Rode `npm run images` (gera `public/equipe/<id>.webp`, as larguras responsivas e o avatar).
+4. Em `team.ts`, preencha `photo: '/equipe/<id>.webp'` (ex.: `photo: '/equipe/cindy-matos.webp'`).
+5. Rode `npm run test:team`: ele recusa foto de outra pessoa, foto repetida ou alt com o nome errado.
+
+### Adicionar um RQE
+
+Em `team.ts`, preencha `rqe: 'RQE 12345'` no profissional. Pronto: o RQE aparece ao lado do CRM no card, no perfil e no JSON-LD.
+(Pela Res. CFM 2.336/2023, anunciar especialidade médica exige RQE; vale preencher os que faltam.)
 
 ## Lançamento
 
