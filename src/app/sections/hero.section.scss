@@ -341,6 +341,18 @@
   }
 }
 
+// Subtítulo = maior texto visível no 1º frame do celular (LCP): só movimento, sem fade,
+// para ser pintado (e medido) logo na primeira pintura.
+.rise--lcp {
+  animation-name: rise-soft;
+}
+
+@keyframes rise-soft {
+  from {
+    transform: translateY(14px);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
