@@ -1,0 +1,230 @@
+.specialties {
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.specialties__blob {
+  top: 30%;
+  left: -14%;
+  width: min(620px, 80vw);
+  height: min(620px, 80vw);
+}
+
+// ---------- Faixa de nomes ----------
+.marquee {
+  position: relative;
+  z-index: 1;
+  margin-block: var(--space-m) var(--space-l);
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.marquee__item {
+  padding-inline: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.5rem);
+  font-weight: 320;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.marquee__dot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+// ---------- Grid ----------
+.sp-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.875rem, 0.6rem + 0.8vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.375rem, 1.1rem + 0.8vw, 2rem);
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-m) var(--ease-out), box-shadow var(--dur-m) var(--ease-out);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--color-gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+}
+
+.sp--featured {
+  @media (min-width: 640px) {
+    grid-column: span 2;
+  }
+
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(201, 211, 205, 0.55), rgba(201, 211, 205, 0) 60%),
+    var(--color-white);
+
+  .sp__name {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  }
+
+  .sp__text {
+    max-width: 34rem;
+    font-size: 1.0625rem;
+  }
+}
+
+.sp__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.sp__icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--color-mist);
+  color: var(--color-sage-deep);
+  transition: background-color var(--dur-m) var(--ease-out), color var(--dur-m) var(--ease-out);
+
+  ::ng-deep svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  ::ng-deep path,
+  ::ng-deep circle,
+  ::ng-deep rect {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.sp__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-sage-deep);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.sp__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.sp__text {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(46, 58, 52, 0.8);
+}
+
+.sp__people {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+
+  &:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.sp__cta {
+  margin-top: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .sp__icon {
+      background: var(--color-sage-deep);
+      color: var(--color-bg);
+
+      ::ng-deep path,
+      ::ng-deep circle,
+      ::ng-deep rect {
+        animation: draw 1s var(--ease-out) both;
+      }
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -1,0 +1,81 @@
+<div
+  #trigger
+  class="sel__trigger"
+  role="combobox"
+  [id]="inputId()"
+  [attr.tabindex]="disabled() ? -1 : 0"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="listId()"
+  [attr.aria-labelledby]="labelledBy() ? labelledBy() + ' ' + inputId() + '-val' : null"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-invalid]="invalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+  [attr.aria-activedescendant]="activeId()"
+  (click)="toggle()"
+  (keydown)="onKey($event)"
+>
+  @if (selected()?.avatar || selected()?.initials) {
+    <span class="sel__avatar sel__avatar--sm" aria-hidden="true">
+      @if (selected()!.avatar) {
+        <img [src]="selected()!.avatar" alt="" width="28" height="28" />
+      } @else {
+        {{ selected()!.initials }}
+      }
+    </span>
+  } @else if (selected()?.icon) {
+    <span class="sel__icon sel__icon--sm" aria-hidden="true"><app-specialty-icon [name]="selected()!.icon!" /></span>
+  } @else if (leadingIcon()) {
+    <span class="sel__lead" aria-hidden="true"><app-icon [name]="leadingIcon()!" [size]="20" /></span>
+  }
+
+  <span class="sel__value" [id]="inputId() + '-val'" [class.is-placeholder]="!selected()">
+    {{ selected()?.label ?? placeholder() }}
+  </span>
+
+  <span class="sel__chevron" aria-hidden="true"></span>
+</div>
+
+<ul
+  #list
+  class="sel__panel"
+  [class.sel__panel--up]="up()"
+  role="listbox"
+  [id]="listId()"
+  [attr.aria-labelledby]="labelledBy()"
+  tabindex="-1"
+  [attr.hidden]="open() ? null : ''"
+>
+  @for (o of options(); track o.value; let i = $index) {
+    <li
+      class="sel__opt"
+      role="option"
+      [id]="inputId() + '-opt-' + i"
+      [attr.aria-selected]="o.value === value()"
+      [attr.aria-disabled]="o.disabled ? 'true' : null"
+      [class.is-active]="i === active()"
+      [class.is-selected]="o.value === value()"
+      (pointerenter)="active.set(i)"
+      (click)="choose(i)"
+    >
+      @if (o.avatar || o.initials) {
+        <span class="sel__avatar" aria-hidden="true">
+          @if (o.avatar) {
+            <img [src]="o.avatar" alt="" width="36" height="36" loading="lazy" />
+          } @else {
+            {{ o.initials }}
+          }
+        </span>
+      } @else if (o.icon) {
+        <span class="sel__icon" aria-hidden="true"><app-specialty-icon [name]="o.icon" /></span>
+      }
+      <span class="sel__text">
+        <span class="sel__label">{{ o.label }}</span>
+        @if (o.hint) {
+          <span class="sel__hint">{{ o.hint }}</span>
+        }
+      </span>
+      <span class="sel__check" aria-hidden="true"><app-icon name="check" [size]="18" /></span>
+    </li>
+  }
+</ul>

@@ -1,0 +1,172 @@
+.team {
+  overflow: hidden;
+}
+
+.team__blob {
+  top: 8%;
+  right: -12%;
+  width: min(640px, 70vw);
+  height: min(640px, 70vw);
+}
+
+.filter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-l);
+}
+
+.filter__btn {
+  min-height: 44px;
+  padding-inline: 1.05rem;
+  background: var(--color-bg);
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+}
+
+// ---------- Grid editorial ----------
+.tg {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+}
+
+.tg__item {
+  min-width: 0;
+
+  &.is-out {
+    display: none !important;
+  }
+}
+
+// Ritmo: o card do meio de cada linha desce um pouco (só com a equipe toda, sem filtro)
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tg:not(.tg--filtered) .tg__item:nth-child(2n) {
+    transform: translateY(40px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(3n + 2) {
+    transform: translateY(56px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .tg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(3n + 2) {
+    transform: none;
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(4n + 2),
+  .tg:not(.tg--filtered) .tg__item:nth-child(4n + 3) {
+    transform: translateY(56px);
+  }
+}
+
+.tg:not(.tg--filtered) {
+  @media (min-width: 640px) {
+    padding-bottom: 56px;
+  }
+}
+
+.tg__dots {
+  display: none;
+}
+
+// ---------- Celular: carrossel com swipe e indicadores ----------
+@media (max-width: 639px) {
+  .tg__wrap {
+    padding-inline: 0;
+  }
+
+  .tg {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .tg__item {
+    flex: 0 0 min(82vw, 340px);
+    scroll-snap-align: start;
+  }
+
+  .filter {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .filter__btn {
+    flex: none;
+  }
+
+  .tg__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 1.25rem;
+    padding-inline: var(--gutter);
+  }
+
+  .tg__dot {
+    position: relative;
+    width: 28px;
+    height: 32px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-sage-soft);
+      transform: translate(-50%, -50%);
+      transition: width var(--dur-s) var(--ease-out), background-color var(--dur-s) var(--ease-out);
+    }
+
+    &.is-active::before {
+      width: 22px;
+      background: var(--color-sage-deep);
+    }
+  }
+}

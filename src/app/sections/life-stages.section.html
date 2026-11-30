@@ -1,0 +1,49 @@
+<section #root class="section stages" id="fases" data-thread="left" aria-labelledby="fases-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="fases-title" class="h2" appSplitText>Cuidado em todas as <em>fases da vida</em></h2>
+      <p class="lead" appReveal>Uma equipe que trabalha junta para acompanhar cada momento, da infância à maturidade.</p>
+    </div>
+
+    <div class="stages__track">
+      <svg class="stages__line" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M0 40 C 110 2, 223 2, 333 40 S 557 78, 667 40 S 890 2, 1000 40" fill="none"
+          stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+      </svg>
+
+      <ol class="stages__list" role="list" appReveal="children" [revealStagger]="0.1">
+        @for (s of stages; track s.id; let i = $index) {
+          <li class="stage">
+            <span class="stage__dot" aria-hidden="true"></span>
+            <div class="stage__media" appImageMask [maskDelay]="i * 0.08">
+              @if (s.image) {
+                <img [ngSrc]="s.image" [alt]="s.imageAlt" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 30vw" />
+              }
+              <span class="stage__num" aria-hidden="true">0{{ i + 1 }}</span>
+            </div>
+            <div class="stage__body">
+              <h3 class="stage__title">{{ s.title }}</h3>
+              <p class="stage__text">{{ s.text }}</p>
+              @if (s.areas.length) {
+                <ul class="stage__chips" role="list" [attr.aria-label]="'Áreas para ' + s.title.toLowerCase()">
+                  @for (a of s.areas; track a.id) {
+                    <li>
+                      <a class="chip" href="#equipe" (click)="pick(a, $event)" [attr.aria-label]="'Ver profissionais de ' + a.name.toLowerCase()">{{ a.short }}</a>
+                    </li>
+                  }
+                </ul>
+              }
+              @if (s.people.length) {
+                <div class="stage__people">
+                  <app-avatar-stack [members]="s.people" [size]="32" [max]="4" />
+                  <span>{{ s.people.length }} {{ s.people.length === 1 ? 'profissional' : 'profissionais' }}</span>
+                </div>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

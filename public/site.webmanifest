@@ -1,0 +1,14 @@
+{
+  "name": "Clínica Rigno",
+  "short_name": "Clínica Rigno",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#2E3A34",
+  "background_color": "#F5F2E6",
+  "icons": [
+    { "src": "/icon-192.png?v=1", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=1", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

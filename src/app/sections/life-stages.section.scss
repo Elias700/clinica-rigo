@@ -1,0 +1,173 @@
+.stages {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-mist) 100%);
+  overflow: clip;
+}
+
+.stages__track {
+  position: relative;
+}
+
+.stages__line {
+  display: none;
+  color: var(--color-sage);
+}
+
+.stages__list {
+  display: grid;
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  align-content: start;
+  padding: 1rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-card);
+}
+
+.stage__dot {
+  display: none;
+}
+
+.stage__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: radial-gradient(120% 90% at 50% 100%, #a9b8b0 0%, var(--color-sage-soft) 55%, #dfe5df 100%);
+
+  img {
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+}
+
+.stage__num {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(245, 242, 230, 0.9);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--color-gold-text);
+  transform: translateX(-50%);
+}
+
+.stage__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.stage__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.stage__text {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(46, 58, 52, 0.82);
+}
+
+.stage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  .chip {
+    white-space: normal;
+    min-height: 36px;
+    font-size: 0.875rem;
+  }
+}
+
+.stage__people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: rgba(46, 58, 52, 0.8);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stages__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .stage__media {
+    width: 62%;
+  }
+}
+
+// Desktop: 4 colunas ligadas por uma linha ondulada que se desenha com a rolagem
+@media (min-width: 1024px) {
+  .stages__line {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 12.5%;
+    width: 75%;
+    height: 80px;
+  }
+
+  .stages__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: 64px;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .stage:nth-child(even) {
+    margin-top: 40px;
+  }
+
+  .stage__dot {
+    display: block;
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    box-shadow: 0 0 0 1.5px var(--color-sage), 0 0 0 6px rgba(146, 164, 155, 0.18);
+    transform: translateX(-50%);
+  }
+
+  .stage:nth-child(even) .stage__dot {
+    top: -70px;
+  }
+
+  .stage__media {
+    width: 100%;
+  }
+}

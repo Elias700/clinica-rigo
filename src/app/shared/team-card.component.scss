@@ -1,0 +1,185 @@
+:host {
+  display: block;
+}
+
+.tc {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, #a9b8b0 0%, var(--color-sage-soft) 55%, #dfe5df 100%);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-m) var(--ease-out), transform var(--dur-m) var(--ease-out);
+
+  // borda dourada fina (hover/foco)
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1.5px var(--color-gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+}
+
+.tc__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transition: transform 1s var(--ease-out);
+  }
+}
+
+// Sem foto: sálvia com textura suave e iniciais grandes em serifada creme
+.tc__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 28%;
+  background:
+    radial-gradient(60% 45% at 30% 25%, rgba(245, 242, 230, 0.22), transparent 70%),
+    radial-gradient(70% 55% at 80% 85%, rgba(46, 58, 52, 0.22), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(245, 242, 230, 0.05) 0 2px, transparent 2px 9px),
+    var(--color-sage);
+
+  span {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 3rem + 4vw, 6.5rem);
+    font-weight: 320;
+    letter-spacing: -0.02em;
+    color: var(--color-bg);
+    line-height: 1;
+  }
+}
+
+.tc__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(28, 36, 32, 0.9) 0%, rgba(28, 36, 32, 0.62) 26%, rgba(28, 36, 32, 0.12) 52%, rgba(28, 36, 32, 0) 64%);
+  pointer-events: none;
+}
+
+.tc__body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: clamp(1rem, 0.8rem + 0.6vw, 1.375rem);
+  color: var(--color-white);
+}
+
+.tc__chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(245, 242, 230, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tc__name {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  text-wrap: balance;
+}
+
+.tc__reg {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.tc__actions {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.tc__profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-color: var(--color-gold);
+  }
+}
+
+// Desktop com mouse: a faixa de ações sobe no hover/foco
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .tc__actions {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height var(--dur-m) var(--ease-out), opacity var(--dur-m) var(--ease-out), margin var(--dur-m) var(--ease-out);
+  }
+
+  .tc:hover,
+  .tc:focus-within {
+    box-shadow: var(--shadow-lift);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .tc__media img {
+      transform: scale(1.06);
+    }
+
+    .tc__actions {
+      max-height: 140px;
+      margin-top: 0.6rem;
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc__media img {
+    transition: none;
+  }
+}

@@ -1,0 +1,229 @@
+<div class="cf">
+  @switch (status()) {
+    @case ('success') {
+      <div class="cf__status cf__status--ok" tabindex="-1" role="status">
+        <svg class="cf__check" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+          <circle cx="40" cy="40" r="36" pathLength="1" />
+          <path d="m25 41 10 10 21-22" pathLength="1" />
+        </svg>
+        @if (via() === 'whatsapp') {
+          <h3 class="cf__status-title">Sua solicitação está pronta!</h3>
+          <p>Abrimos o WhatsApp com todas as suas respostas. É só tocar em <strong>enviar</strong> para a nossa equipe receber.</p>
+          <div class="cf__status-actions">
+            <a class="btn" [href]="waUrl()" target="_blank" rel="noopener" data-cta="whatsapp-formulario">
+              <app-whatsapp-icon [size]="20" /> <span>Abrir o WhatsApp de novo</span>
+            </a>
+            <button type="button" class="btn btn--ghost" (click)="restart()">Fazer outra solicitação</button>
+          </div>
+        } @else {
+          <h3 class="cf__status-title">Solicitação enviada!</h3>
+          <p>Recebemos os seus dados. A nossa equipe vai entrar em contato pelo WhatsApp ou telefone informado.</p>
+          <div class="cf__status-actions">
+            <button type="button" class="btn btn--ghost" (click)="restart()">Fazer outra solicitação</button>
+          </div>
+        }
+      </div>
+    }
+    @case ('error') {
+      <div class="cf__status cf__status--error" tabindex="-1" role="alert">
+        <span class="cf__status-icon"><app-icon name="alert" [size]="40" /></span>
+        <h3 class="cf__status-title">Não conseguimos enviar agora</h3>
+        <p>Pode ter sido uma falha de conexão. Tente de novo ou envie a mesma solicitação pelo WhatsApp.</p>
+        <div class="cf__status-actions">
+          <button type="button" class="btn" (click)="retry()">Tentar de novo</button>
+          <a class="btn btn--ghost" [href]="waUrl()" target="_blank" rel="noopener" data-cta="whatsapp-formulario-erro">
+            <app-whatsapp-icon [size]="20" /> <span>Enviar pelo WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    }
+    @default {
+      <ol class="cf__progress" role="list" aria-label="Etapas do formulário">
+        @for (s of steps; track s.key; let i = $index) {
+          <li [class.is-done]="i < step()" [class.is-current]="i === step()" [attr.aria-current]="i === step() ? 'step' : null">
+            <span class="cf__num" aria-hidden="true">
+              @if (i < step()) { <app-icon name="check" [size]="16" /> } @else { {{ i + 1 }} }
+            </span>
+            <span class="cf__step-label">{{ s.label }}<span class="visually-hidden">{{ i < step() ? ' (concluída)' : '' }}</span></span>
+          </li>
+        }
+      </ol>
+      <div class="cf__bar" aria-hidden="true"><span [style.width.%]="((step() + 1) / steps.length) * 100"></span></div>
+
+      <form [formGroup]="form" (ngSubmit)="next()" novalidate>
+        <!-- honeypot (anti-spam): invisível para pessoas -->
+        <div class="cf__hp" aria-hidden="true">
+          <label for="cf-website">Não preencha este campo</label>
+          <input id="cf-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <h3 #stepHeading class="cf__title" tabindex="-1">
+          <span class="visually-hidden">Etapa {{ step() + 1 }} de {{ steps.length }}: </span>{{ steps[step()].label }}
+        </h3>
+
+        @switch (step()) {
+          @case (0) {
+            <div class="cf__fields" formGroupName="dados">
+              <div class="f">
+                <label class="f__label" for="cf-name">Nome completo</label>
+                <div class="f__control">
+                  <app-icon name="user" [size]="20" />
+                  <input id="cf-name" type="text" formControlName="name" autocomplete="name" placeholder="Seu nome e sobrenome"
+                    [attr.aria-invalid]="bad('dados.name') ? 'true' : null" [attr.aria-describedby]="describedBy('dados.name')" />
+                </div>
+                @if (bad('dados.name')) {
+                  <p class="f__err" [id]="errId('dados.name')"><app-icon name="alert" [size]="16" /> {{ error('dados.name') }}</p>
+                }
+              </div>
+              <div class="f">
+                <label class="f__label" for="cf-phone">WhatsApp ou telefone</label>
+                <div class="f__control">
+                  <app-icon name="phone" [size]="20" />
+                  <input id="cf-phone" type="tel" inputmode="tel" formControlName="phone" autocomplete="tel-national"
+                    placeholder="(71) 99999-9999" (input)="onPhone($event)"
+                    [attr.aria-invalid]="bad('dados.phone') ? 'true' : null" [attr.aria-describedby]="describedBy('dados.phone', 'cf-phone-hint')" />
+                </div>
+                <p class="f__hint" id="cf-phone-hint">Com DDD. A equipe retorna por aqui.</p>
+                @if (bad('dados.phone')) {
+                  <p class="f__err" [id]="errId('dados.phone')"><app-icon name="alert" [size]="16" /> {{ error('dados.phone') }}</p>
+                }
+              </div>
+            </div>
+          }
+
+          @case (1) {
+            <div class="cf__fields" formGroupName="atendimento">
+              <fieldset class="f f--full">
+                <legend class="f__label">Tipo de atendimento</legend>
+                <div class="seg seg--3">
+                  @for (t of typeOptions; track t.value) {
+                    <label class="seg__opt">
+                      <input type="radio" formControlName="type" [value]="t.value" />
+                      <span><strong>{{ t.label }}</strong><small>{{ t.hint }}</small></span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <div class="f">
+                <span class="f__label" id="cf-area-label">Especialidade</span>
+                <app-select
+                  inputId="cf-area"
+                  formControlName="area"
+                  [options]="areaOpts"
+                  labelledBy="cf-area-label"
+                  placeholder="Escolha a especialidade"
+                  leadingIcon="grid"
+                  [invalid]="bad('atendimento.area')"
+                  [describedBy]="describedBy('atendimento.area')"
+                />
+                @if (bad('atendimento.area')) {
+                  <p class="f__err" [id]="errId('atendimento.area')"><app-icon name="alert" [size]="16" /> {{ error('atendimento.area') }}</p>
+                }
+              </div>
+
+              <div class="f">
+                <span class="f__label" id="cf-prof-label">Profissional <span class="f__opt">(opcional)</span></span>
+                <app-select
+                  inputId="cf-prof"
+                  formControlName="professional"
+                  [options]="professionals()"
+                  labelledBy="cf-prof-label"
+                  describedBy="cf-prof-hint"
+                  placeholder="Qualquer profissional"
+                  leadingIcon="users"
+                />
+                <p class="f__hint" id="cf-prof-hint">A lista mostra quem atende na especialidade escolhida.</p>
+              </div>
+
+              <fieldset class="f">
+                <legend class="f__label">Melhor período <span class="f__opt">(opcional)</span></legend>
+                <div class="seg">
+                  @for (p of periodOptions; track p.value) {
+                    <label class="seg__opt seg__opt--sm">
+                      <input type="radio" formControlName="period" [value]="p.value" />
+                      <span><strong>{{ p.label }}</strong></span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <div class="f">
+                <label class="f__label" for="cf-ins">Convênio ou particular <span class="f__opt">(opcional)</span></label>
+                <div class="f__control">
+                  <app-icon name="shield" [size]="20" />
+                  <input id="cf-ins" type="text" formControlName="insurance" placeholder="Ex.: particular ou nome do plano"
+                    [attr.aria-invalid]="bad('atendimento.insurance') ? 'true' : null" [attr.aria-describedby]="describedBy('atendimento.insurance')" />
+                </div>
+                @if (bad('atendimento.insurance')) {
+                  <p class="f__err" [id]="errId('atendimento.insurance')"><app-icon name="alert" [size]="16" /> {{ error('atendimento.insurance') }}</p>
+                }
+              </div>
+            </div>
+          }
+
+          @case (2) {
+            <dl class="cf__summary">
+              @for (r of summary(); track r.label) {
+                <div>
+                  <dt>{{ r.label }}</dt>
+                  <dd>{{ r.value }}</dd>
+                </div>
+              }
+            </dl>
+            <div class="cf__edit">
+              <button type="button" class="cf__link" (click)="goTo(0)">Editar dados</button>
+              <button type="button" class="cf__link" (click)="goTo(1)">Editar atendimento</button>
+            </div>
+
+            <div class="cf__fields" formGroupName="confirmacao">
+              <div class="f f--full">
+                <label class="f__label" for="cf-msg">Mensagem <span class="f__opt">(opcional)</span></label>
+                <textarea id="cf-msg" formControlName="message" rows="3" maxlength="500"
+                  [attr.aria-invalid]="bad('confirmacao.message') ? 'true' : null"
+                  [attr.aria-describedby]="describedBy('confirmacao.message', 'cf-msg-hint')"></textarea>
+                <p class="f__hint f__hint--warn" id="cf-msg-hint">
+                  <app-icon name="lock" [size]="16" /> Não inclua informações sensíveis de saúde (sintomas, diagnósticos, exames).
+                </p>
+                @if (bad('confirmacao.message')) {
+                  <p class="f__err" [id]="errId('confirmacao.message')"><app-icon name="alert" [size]="16" /> {{ error('confirmacao.message') }}</p>
+                }
+              </div>
+
+              <div class="f f--full">
+                <label class="check">
+                  <input type="checkbox" formControlName="consent"
+                    [attr.aria-invalid]="bad('confirmacao.consent') ? 'true' : null" [attr.aria-describedby]="describedBy('confirmacao.consent')" />
+                  <span>
+                    Autorizo o uso dos meus dados para retorno do contato, conforme a
+                    <a routerLink="/politica-de-privacidade">política de privacidade</a>.
+                  </span>
+                </label>
+                @if (bad('confirmacao.consent')) {
+                  <p class="f__err" [id]="errId('confirmacao.consent')"><app-icon name="alert" [size]="16" /> {{ error('confirmacao.consent') }}</p>
+                }
+              </div>
+            </div>
+          }
+        }
+
+        <div class="cf__nav">
+          @if (step() > 0) {
+            <button type="button" class="btn btn--ghost" (click)="back()">
+              <app-icon name="arrow-left" [size]="18" /> <span>Voltar</span>
+            </button>
+          }
+          <button type="submit" class="btn cf__next" [disabled]="status() === 'sending'" [attr.aria-busy]="status() === 'sending' ? 'true' : null">
+            @if (status() === 'sending') {
+              <span class="cf__spinner" aria-hidden="true"></span> <span>Enviando…</span>
+            } @else if (step() < steps.length - 1) {
+              <span>Continuar</span> <app-icon name="arrow-right" [size]="18" />
+            } @else {
+              <span>Enviar solicitação</span> <app-icon name="arrow-right" [size]="18" />
+            }
+          </button>
+        </div>
+      </form>
+    }
+  }
+</div>

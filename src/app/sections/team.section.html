@@ -1,0 +1,51 @@
+<section class="section team section--white" id="equipe" data-thread="right" aria-labelledby="equipe-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <span class="blob blob--sage team__blob" aria-hidden="true"></span>
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="equipe-title" class="h2" appSplitText>Quem cuida <em>de você</em></h2>
+      <p class="lead" appReveal>
+        Uma equipe multiprofissional que trabalha junta pela sua saúde, em todas as fases da vida.
+      </p>
+    </div>
+
+    <div class="filter" role="group" aria-label="Filtrar a equipe por área" appReveal>
+      @for (f of filters; track f.id) {
+        <button type="button" class="chip filter__btn" [attr.aria-pressed]="active() === f.id" (click)="select(f.id)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+    <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
+  </div>
+
+  <div class="container tg__wrap">
+    <div #grid class="tg" [class.tg--filtered]="active() !== 'todos'" role="list" aria-label="Profissionais">
+      @for (m of members; track m.id; let i = $index) {
+        <div
+          class="tg__item"
+          role="listitem"
+          [class.is-out]="!matches(m)"
+          [attr.aria-hidden]="matches(m) ? null : 'true'"
+        >
+          <app-team-card [member]="m" [maskDelay]="(i % 4) * 0.08" />
+        </div>
+      }
+    </div>
+
+    @if (visible().length > 1) {
+      <div class="tg__dots" role="group" aria-label="Navegar pela equipe">
+        @for (m of visible(); track m.id; let i = $index) {
+          <button
+            type="button"
+            class="tg__dot"
+            [class.is-active]="current() === i"
+            [attr.aria-current]="current() === i ? 'true' : null"
+            [attr.aria-label]="'Ver ' + name(m)"
+            (click)="goTo(i)"
+          ></button>
+        }
+      </div>
+    }
+  </div>
+</section>

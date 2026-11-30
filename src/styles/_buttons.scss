@@ -1,0 +1,136 @@
+// Botões: fundo #4F6359 com texto branco (6.4:1). Preenchimento animado no hover (desktop).
+.btn {
+  --btn-bg: var(--color-sage-deep);
+  --btn-fg: var(--color-white);
+  --btn-fill: var(--color-ink);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding: 0.625rem 1.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out),
+    box-shadow var(--dur-s) var(--ease-out);
+
+  // preenchimento circular (clone: initBtnCircleHover)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-fill);
+    clip-path: circle(0% at 50% 100%);
+    transition: clip-path var(--dur-m) var(--ease-out);
+  }
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -12px rgba(46, 58, 52, 0.55);
+
+      &::before {
+        clip-path: circle(140% at 50% 100%);
+      }
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn--lg {
+  min-height: 60px;
+  padding: 0.75rem 2.125rem;
+  font-size: 1.125rem;
+}
+
+.btn--sm {
+  min-height: 46px;
+  padding: 0.5rem 1.125rem;
+  font-size: 1rem;
+}
+
+// Sobre fundos escuros: botão creme com texto ink
+.btn--light {
+  --btn-bg: var(--color-bg);
+  --btn-fg: var(--color-ink);
+  --btn-fill: var(--color-gold);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-fill: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --btn-fg: var(--color-bg);
+    }
+  }
+}
+
+.btn--block {
+  width: 100%;
+}
+
+// Link de texto com sublinhado animado (clone: initLinkHover)
+.text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--color-sage-deep);
+  font-weight: 700;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1.5px;
+    background: currentColor;
+    transform-origin: right;
+    transform: scaleX(0.35);
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+}
+
+.section--dark .text-link {
+  color: var(--color-gold);
+}
