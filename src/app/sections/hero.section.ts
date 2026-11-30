@@ -2,15 +2,20 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/c
 import { NgOptimizedImage } from '@angular/common';
 import { ParallaxDirective } from '../core/animations/media.directives';
 import { ScrollAnimationService } from '../core/animations/scroll-animation.service';
-import { TEAM, fullName } from '../core/data/team';
+import { ACTIVE_TEAM, TeamMember, fullName, memberById } from '../core/data/team';
+import { SPECIALTIES } from '../core/data/specialties';
+import { CLINIC } from '../core/data/site-content';
 import { WhatsappButtonComponent } from '../shared/whatsapp-button.component';
+import { QuickBookingComponent } from '../shared/quick-booking.component';
+import { AvatarStackComponent } from '../shared/avatar-stack.component';
 
-/** Profissionais nos arcos do hero (somente fotos ✅). Ajuste os ids para trocar. */
-const HERO_IDS = ['isabela-oliveira', 'tiago-xavier', 'larley-araujo'];
+/** Colagem do hero (retratos padronizados). Troque os ids para mudar quem aparece. */
+const MAIN = 'tiago-xavier';
+const SIDE = ['isabela-oliveira', 'mirtes-castro'];
 
 @Component({
   selector: 'app-hero',
-  imports: [NgOptimizedImage, ParallaxDirective, WhatsappButtonComponent],
+  imports: [NgOptimizedImage, ParallaxDirective, WhatsappButtonComponent, QuickBookingComponent, AvatarStackComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero.section.html',
   styleUrl: './hero.section.scss',
@@ -18,10 +23,18 @@ const HERO_IDS = ['isabela-oliveira', 'tiago-xavier', 'larley-araujo'];
 export class HeroSection {
   private readonly anim = inject(ScrollAnimationService);
   private readonly doc = inject(DOCUMENT);
-  protected readonly arches = HERO_IDS
-    .map((id) => TEAM.find((m) => m.id === id && m.enabled && m.photo))
-    .filter((m) => !!m)
-    .map((m) => ({ src: m.photo as string, alt: `Retrato ${m.title === 'Dra.' ? 'da' : m.title === 'Dr.' ? 'do' : 'de'} ${fullName(m)}` }));
+
+  protected readonly main = memberById(MAIN);
+  protected readonly side = SIDE.map(memberById).filter((m): m is TeamMember => !!m?.photo);
+  /** Indicadores reais, calculados a partir de team.ts e specialties.ts (nada inventado). */
+  protected readonly teamCount = ACTIVE_TEAM.length;
+  protected readonly areaCount = SPECIALTIES.length;
+  protected readonly team = ACTIVE_TEAM;
+  protected readonly place = `${CLINIC.neighborhood} · ${CLINIC.city}`;
+
+  protected name(m: TeamMember): string {
+    return fullName(m);
+  }
 
   protected goTeam(event: MouseEvent): void {
     const el = this.doc.getElementById('equipe');

@@ -1,80 +1,58 @@
-:host {
-  display: block;
-}
-
 .hero {
   position: relative;
-  overflow: clip;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-top: calc(var(--header-h) + env(safe-area-inset-top));
-  scroll-margin-top: 0;
+  overflow: hidden;
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 0.5rem + 3vw, 3.5rem));
+  padding-bottom: clamp(3.5rem, 2rem + 4vw, 6rem);
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(201, 211, 205, 0.55), rgba(201, 211, 205, 0) 70%),
+    var(--color-bg);
 }
 
-// ---------- Formas orgânicas (parallax em camadas) ----------
-.hero__shapes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.hero__blob1 {
+  top: -10%;
+  right: -8%;
+  width: min(760px, 80vw);
+  height: min(760px, 80vw);
 }
 
-.shape {
-  position: absolute;
-  border-radius: 50%;
+.hero__blob2 {
+  bottom: -18%;
+  left: -12%;
+  width: min(520px, 70vw);
+  height: min(520px, 70vw);
 }
 
-.shape--sage {
-  width: min(62vw, 820px);
-  aspect-ratio: 1;
-  right: -14vw;
-  top: -10vw;
-  background: radial-gradient(circle at 40% 40%, rgba(146, 164, 155, 0.5), rgba(146, 164, 155, 0.18) 70%);
-}
-
-.shape--gold {
-  width: clamp(120px, 14vw, 220px);
-  aspect-ratio: 1;
-  left: 48%;
-  bottom: 12%;
-  background: rgba(208, 195, 150, 0.55);
-}
-
-.shape--ring {
-  width: clamp(200px, 24vw, 380px);
-  aspect-ratio: 1;
-  left: -6vw;
-  bottom: -8vw;
-  border: 1.5px solid rgba(146, 164, 155, 0.6);
-}
-
-// ---------- Grade ----------
 .hero__grid {
   position: relative;
+  z-index: 1;
   display: grid;
-  align-items: center;
-  gap: var(--space-l);
-  min-height: calc(100svh - var(--header-h));
-  padding-block: var(--space-l) var(--space-xl);
-
-  @media (min-width: 1024px) {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  }
+  grid-template-areas: 'text' 'booking' 'art';
+  row-gap: clamp(2rem, 1.5rem + 2vw, 3rem);
 }
 
 .hero__text {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  gap: var(--space-m);
-  justify-items: start;
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
+.hero__booking {
+  grid-area: booking;
+}
+
+.hero__art {
+  grid-area: art;
+}
+
+// ---------- Texto ----------
 .hero__title {
-  max-width: 13ch;
-  font-size: clamp(2.75rem, min(6vw, 10.5svh), 6.5rem);
-  color: var(--color-ink);
+  font-size: clamp(2.75rem, 1.3rem + 3.6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 
   em {
+    font-style: italic;
     color: var(--color-sage-deep);
   }
 }
@@ -82,71 +60,115 @@
 .hero__h1 {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.75rem;
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
   font-family: var(--font-body);
-  font-size: var(--fs-lead);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   font-weight: 700;
-  line-height: 1.3;
+  letter-spacing: 0.005em;
   color: var(--color-ink);
 
   &::before {
     content: '';
     flex: none;
-    width: 40px;
+    width: 32px;
     height: 1.5px;
-    background: var(--color-gold-text);
+    background: var(--color-gold);
   }
 }
 
-.hero__support {
-  max-width: 40ch;
+.hero__sub {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: rgba(46, 58, 52, 0.84);
+  text-wrap: pretty;
 }
 
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-s) var(--space-m);
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
 }
 
-// ---------- Arcos com a equipe ----------
+.hero__team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: rgba(46, 58, 52, 0.82);
+
+  strong {
+    color: var(--color-ink);
+  }
+}
+
+// ---------- Agendamento + indicadores ----------
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-left: 0.9rem;
+    border-left: 1.5px solid var(--color-gold);
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-weight: 380;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+
+  .hero__stat-place {
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+    line-height: 1.2;
+    padding-top: 0.35rem;
+  }
+
+  span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(46, 58, 52, 0.72);
+  }
+}
+
+// ---------- Colagem ----------
 .hero__art {
   position: relative;
-  height: min(72svh, 680px);
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.1;
 }
 
-.arch-wrap {
+.hc {
   position: absolute;
-  bottom: 0;
-  width: 40%;
 }
 
-.arch-wrap--1 {
-  left: 0;
-  height: 74%;
-}
-
-.arch-wrap--2 {
-  left: 30%;
-  height: 92%;
-  z-index: 2;
-  width: 42%;
-}
-
-.arch-wrap--3 {
-  right: 0;
-  height: 66%;
-}
-
-.arch {
+.hc__card {
   position: relative;
-  height: 100%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   margin: 0;
   overflow: hidden;
-  border-radius: var(--radius-arch);
-  background: radial-gradient(120% 80% at 50% 100%, var(--color-sage) 0%, var(--color-sage-soft) 75%);
-  box-shadow: var(--shadow-card);
-  animation: arch-in 1.1s var(--ease-in-out) both;
+  border-radius: 28px;
+  background: radial-gradient(120% 90% at 50% 100%, #a9b8b0 0%, var(--color-sage-soft) 55%, #dfe5df 100%);
+  box-shadow: 0 2px 6px rgba(46, 58, 52, 0.08), 0 34px 60px -30px rgba(46, 58, 52, 0.5);
+  animation: card-in 1.1s var(--ease-in-out) both;
   animation-delay: var(--d, 0s);
 
   img {
@@ -155,10 +177,9 @@
   }
 }
 
-// Arco do meio = maior imagem = elemento de LCP. Fica visível desde o primeiro frame
-// (sem clip-path) e entra com um zoom-out suave; os arcos laterais sobem com a máscara.
-.arch-wrap--2 .arch {
-  background: radial-gradient(120% 80% at 50% 100%, #b7c4bc 0%, var(--color-cream-deep) 80%);
+// Card principal = maior imagem = LCP: visível desde o 1º frame, entra com zoom-out suave
+.hc__card--main {
+  border-radius: 32px;
   animation: none;
 
   img {
@@ -167,8 +188,123 @@
   }
 }
 
-.arch-wrap--3 .arch {
-  background: radial-gradient(120% 80% at 50% 100%, var(--color-gold) 0%, var(--color-cream-deep) 80%);
+.hc__card--photo {
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  border: 5px solid var(--color-bg);
+
+  img {
+    object-position: 50% 30%;
+  }
+}
+
+.hc--main {
+  top: 19%;
+  right: 0;
+  width: 58%;
+  z-index: 2;
+}
+
+.hc--s1 {
+  top: 4%;
+  left: 0;
+  width: 37%;
+  z-index: 1;
+}
+
+.hc--s2 {
+  top: 51%;
+  left: 6%;
+  width: 35%;
+  z-index: 3;
+}
+
+// foto da recepção: atrás do card principal, espiando no alto
+.hc--photo {
+  top: 0;
+  right: 3%;
+  width: 30%;
+  z-index: 1;
+}
+
+.hc__tag {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 16px;
+  background: rgba(245, 242, 230, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  line-height: 1.25;
+
+  strong {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+
+  span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(46, 58, 52, 0.75);
+  }
+}
+
+.hc__tag--sm {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+
+  strong {
+    font-size: 0.8125rem;
+  }
+
+  span {
+    font-size: 0.75rem;
+  }
+}
+
+// Selo girando
+.seal {
+  position: absolute;
+  top: 41%;
+  left: 30%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 7vw + 40px, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  box-shadow: 0 20px 40px -20px rgba(28, 36, 32, 0.6);
+}
+
+.seal__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 26s linear infinite;
+
+  text {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    fill: var(--color-bg);
+    letter-spacing: 0.04em;
+  }
+}
+
+.seal__mark {
+  width: 30%;
+  height: auto;
 }
 
 // ---------- Entrada (CSS puro: não depende do JS e não atrasa o LCP) ----------
@@ -193,15 +329,9 @@
 :host-context(.intro-play) {
   .ln > span,
   .rise,
-  .arch,
-  .arch-wrap--2 .arch img {
+  .hc__card,
+  .hc__card--main img {
     animation-delay: calc(var(--d, 0s) + 0.7s);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.1);
   }
 }
 
@@ -218,81 +348,109 @@
   }
 }
 
-@keyframes arch-in {
+@keyframes card-in {
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 0 0 round 28px);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0 round 28px);
   }
 }
 
-// ---------- Celular: tudo cabe em 100svh ----------
-@media (max-width: 1023px) {
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---------- Desktop: 55% conteúdo / 45% imagens ----------
+@media (min-width: 1024px) {
   .hero {
+    min-height: min(100svh, 1000px);
     display: flex;
-    flex-direction: column;
+    align-items: center;
   }
 
   .hero__grid {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-s);
-    min-height: 0;
-    padding-block: var(--space-s) calc(88px + env(safe-area-inset-bottom));
-  }
-
-  .hero__art {
-    order: -1;
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 120px;
-    max-height: 44svh;
-  }
-
-  .arch-wrap {
-    width: 34%;
-  }
-
-  .arch-wrap--1 {
-    left: 2%;
-  }
-
-  .arch-wrap--2 {
-    left: 33%;
-    width: 36%;
-  }
-
-  .arch-wrap--3 {
-    right: 2%;
-  }
-
-  .hero__title {
-    max-width: none;
-    font-size: clamp(2.35rem, min(10.5vw, 6.4svh), 4.5rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      'text art'
+      'booking art';
+    grid-template-rows: auto auto;
+    column-gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+    row-gap: 2rem;
+    align-items: center;
   }
 
   .hero__text {
-    gap: var(--space-s);
-    flex: none;
+    align-self: end;
   }
 
-  .hero__support,
-  .hero__team-link {
-    display: none;
+  .hero__booking {
+    align-self: start;
   }
 
-  .shape--gold {
-    left: auto;
-    right: 8%;
-    bottom: 40%;
+  .hero__art {
+    max-width: none;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero__support {
-    display: block;
+// ---------- Celular: título, subtítulo e CTA cabem em 100svh ----------
+@media (max-width: 1023px) {
+  .hero__text {
+    justify-content: center;
+    min-height: min(calc(100svh - var(--header-h) - 4.5rem), 820px);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__stats {
+    gap: 0.6rem;
+
+    li {
+      padding-left: 0.6rem;
+    }
+
+    span {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .hero__art {
+    aspect-ratio: 1 / 1.12;
+  }
+
+  .hc--main {
+    width: 62%;
+  }
+
+  .hc--s1 {
+    width: 40%;
+  }
+
+  .hc--s2 {
+    top: 53%;
+    width: 38%;
+    left: 0;
+  }
+
+  .hc__tag--sm span {
+    display: none;
+  }
+
+  .seal {
+    top: 43%;
+    left: 29%;
+    width: 92px;
+
+    .seal__ring text {
+      font-size: 18px;
+    }
   }
 }

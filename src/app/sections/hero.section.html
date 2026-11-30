@@ -1,9 +1,6 @@
 <section class="hero" id="inicio" data-fab-after aria-labelledby="hero-h1">
-  <div class="hero__shapes" aria-hidden="true">
-    <span class="shape shape--sage" appParallax="14"></span>
-    <span class="shape shape--gold" appParallax="22"></span>
-    <span class="shape shape--ring" appParallax="8"></span>
-  </div>
+  <span class="blob blob--sage hero__blob1" aria-hidden="true"></span>
+  <span class="blob blob--gold hero__blob2" aria-hidden="true"></span>
 
   <div class="container hero__grid">
     <div class="hero__text">
@@ -13,23 +10,65 @@
         <span class="ln" style="--d: 0.25s"><span><em data-thread="title">humanizado.</em></span></span>
       </p>
       <h1 id="hero-h1" class="hero__h1 rise" style="--d: 0.4s">Clínica médica em Piatã, Salvador</h1>
-      <p class="hero__support lead rise" style="--d: 0.5s">
-        Uma equipe multiprofissional que acompanha você e a sua família, da infância à maturidade.
+      <p class="hero__sub rise" style="--d: 0.5s">
+        Uma equipe multiprofissional para cuidar de você e da sua família, da infância à maturidade, com escuta,
+        atenção e cuidado de verdade.
       </p>
       <div class="hero__ctas rise" style="--d: 0.6s">
         <app-whatsapp-button place="hero" label="Agendar consulta" size="lg" />
-        <a class="text-link hero__team-link" href="#equipe" (click)="goTeam($event)">Conheça a equipe</a>
+        <a class="text-link" href="#equipe" (click)="goTeam($event)">Conheça a equipe</a>
+      </div>
+      <div class="hero__team rise" style="--d: 0.7s">
+        <app-avatar-stack [members]="team" [size]="38" [max]="6" />
+        <span><strong>{{ teamCount }} profissionais</strong> prontos para cuidar de você</span>
       </div>
     </div>
 
-    <div class="hero__art">
-      @for (a of arches; track a.src; let i = $index) {
-        <div class="arch-wrap arch-wrap--{{ i + 1 }}" [appParallax]="i === 1 ? 5 : 9">
-          <figure class="arch" [style.--d]="0.15 + i * 0.12 + 's'">
-            <img [ngSrc]="a.src" [alt]="a.alt" fill [priority]="i === 1" sizes="(min-width: 1024px) 22vw, 34vw" />
+    <div class="hero__booking rise" style="--d: 0.75s">
+      <app-quick-booking place="hero-agendamento" />
+      <ul class="hero__stats" role="list">
+        <li><strong>{{ teamCount }}</strong><span>profissionais</span></li>
+        <li><strong>{{ areaCount }}</strong><span>áreas de atendimento</span></li>
+        <li><strong class="hero__stat-place">{{ place }}</strong><span>no mesmo endereço</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__art" aria-label="Parte da equipe da clínica" role="group">
+      @if (main?.photo) {
+        <div class="hc hc--main" [appParallax]="4">
+          <figure class="hc__card hc__card--main" style="--d: 0.2s">
+            <img [ngSrc]="main!.photo!" [alt]="main!.photoAlt" fill priority sizes="(min-width: 1024px) 26vw, 60vw" />
+            <figcaption class="hc__tag">
+              <strong>{{ name(main!) }}</strong>
+              <span>{{ main!.area }}</span>
+            </figcaption>
           </figure>
         </div>
       }
+      @for (m of side; track m.id; let i = $index) {
+        <div class="hc hc--side hc--s{{ i + 1 }}" [appParallax]="i === 0 ? 10 : 14">
+          <figure class="hc__card" [style.--d]="0.35 + i * 0.12 + 's'">
+            <img [ngSrc]="m.photo!" [alt]="m.photoAlt" fill sizes="(min-width: 1024px) 15vw, 34vw" />
+            <figcaption class="hc__tag hc__tag--sm">
+              <strong>{{ name(m) }}</strong>
+              <span>{{ m.area }}</span>
+            </figcaption>
+          </figure>
+        </div>
+      }
+      <div class="hc hc--photo" [appParallax]="8">
+        <figure class="hc__card hc__card--photo" style="--d: 0.6s">
+          <img ngSrc="/clinica/recepcao.webp" alt="Recepção da clínica, com a logo na parede" fill sizes="(min-width: 1024px) 12vw, 28vw" />
+        </figure>
+      </div>
+
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="seal__ring">
+          <defs><path id="seal-path" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+          <text><textPath href="#seal-path" textLength="486">Atendimento humanizado · Piatã · Salvador · </textPath></text>
+        </svg>
+        <img class="seal__mark" src="/marca/monograma.webp" alt="" width="162" height="216" loading="lazy" />
+      </div>
     </div>
   </div>
 </section>
