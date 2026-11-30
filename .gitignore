@@ -45,3 +45,9 @@ Thumbs.db
 
 # Referência local do site clonado (132 MB): nunca vai para o bundle nem para o git
 /src/clone/
+
+# Vínculo local com a Vercel (ids do projeto)
+.vercel
+
+.vercel
+.env*
