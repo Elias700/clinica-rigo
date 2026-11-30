@@ -62,6 +62,13 @@ import { IconName } from '../core/data/specialties';
           <path pathLength="1" d="M24 8 11 13v10c0 9 5.6 14.6 13 17.5C31.4 37.6 37 32 37 23V13L24 8Z" />
           <path pathLength="1" d="M24 18v12M18 24h12" />
         }
+        @case ('cupping') {
+          <path pathLength="1" d="M9 24c0-5.5 3.6-9 8-9s8 3.5 8 9" />
+          <path pathLength="1" d="M8 24h18M17 15v-3M14.5 12h5" />
+          <path pathLength="1" d="M23 34c0-5 3.1-8 7-8s7 3 7 8" />
+          <path pathLength="1" d="M22 34h16M30 26v-3M27.8 23h4.4" />
+          <path pathLength="1" d="M6 40c8-3 14-3 20 0s12 3 18 0" />
+        }
         @default {
           <path pathLength="1" d="M20 40V12a4 4 0 0 1 8 0" />
           <path pathLength="1" d="M14 40h12" />

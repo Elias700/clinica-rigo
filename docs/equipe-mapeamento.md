@@ -32,7 +32,7 @@ A associação vem **somente do nome do arquivo**, nunca da aparência. Ela é a
 | 8 | Dra. Isabela Oliveira | Clínica geral | CRM-BA 52686 | `dra.isabela-oliveira.png` | ✅ | `/equipe/isabela-oliveira.webp` |
 | 9 | Dra. Larley Araújo | Ginecologia | CRM-BA 19094 | `larley-araujo.png` | ✅ | `/equipe/larley-araujo.webp` |
 | 10 | Dra. Adrielle Cury | Pediatria | CRM-BA 38036 | `dra.adrielle-cury.png` | ✅ | `/equipe/adrielle-cury.webp` |
-| 11 | Cindy Matos | Enfermagem | COREN-BA 656174 | — | ❌ sem arquivo | placeholder "CM" (nome esperado: `cindy-matos.png`) |
+| 11 | Cindy Matos | Ventosaterapia e massagem relaxante | COREN-BA 656.174 | `equipe/cindy-matos.png` | ✅ | `/equipe/cindy-matos.webp` |
 
 Todas as fotos associadas foram abertas e conferidas: retratos de meio corpo, rosto visível, boa resolução (≈1090×1440), fundo transparente.
 

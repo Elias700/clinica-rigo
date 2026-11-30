@@ -21,7 +21,7 @@ export type MemberKind = 'medico' | 'nutricao' | 'enfermagem';
 /** Ids das áreas (iguais aos de specialties.ts). Usados no filtro da equipe e nos cards de área. */
 export type AreaId =
   | 'ultrassonografia' | 'dermatologia' | 'clinica-medica' | 'medicina-do-trabalho' | 'endocrinologia'
-  | 'cardiologia' | 'nutricao' | 'ginecologia' | 'pediatria' | 'enfermagem';
+  | 'cardiologia' | 'nutricao' | 'ginecologia' | 'pediatria' | 'terapias';
 
 export interface TeamMember {
   id: string;
@@ -144,11 +144,11 @@ export const TEAM: TeamMember[] = [
   },
   {
     id: 'cindy-matos', name: 'Cindy Matos', title: '', kind: 'enfermagem',
-    area: 'Enfermagem', areas: ['enfermagem'],
-    council: 'COREN-BA 656174', rqe: '',
-    photo: null, photoBase: null, face: null, // sem foto por enquanto: placeholder com iniciais
-    photoAlt: 'Cindy Matos', bio: '',
-    whatsappMessage: 'Olá! Gostaria de mais informações sobre o atendimento de enfermagem.',
+    area: 'Ventosaterapia e massagem relaxante', areas: ['terapias'],
+    council: 'COREN-BA 656.174', rqe: '',
+    photo: '/equipe/cindy-matos.webp', photoBase: '/equipe/cindy-matos', face: '/equipe/cindy-matos-face.webp',
+    photoAlt: 'Retrato de Cindy Matos', bio: '',
+    whatsappMessage: 'Olá! Gostaria de agendar uma sessão de ventosaterapia ou massagem relaxante com Cindy Matos.',
     order: 11, enabled: true,
   },
 ];

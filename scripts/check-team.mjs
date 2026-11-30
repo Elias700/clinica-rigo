@@ -53,7 +53,7 @@ for (const m of TEAM) {
     warnings.push(`${who}: há uma foto disponível (${TEAM_PHOTOS[m.id]}). Preencha photo: '/equipe/${m.id}.webp' em team.ts.`);
   }
 
-  const councilOk = { medico: /^CRM-[A-Z]{2} \d+$/, nutricao: /^CRN(-\d+)? \d+$/, enfermagem: /^COREN-[A-Z]{2} \d+$/ }[m.kind];
+  const councilOk = { medico: /^CRM-[A-Z]{2} \d+$/, nutricao: /^CRN(-\d+)? \d+$/, enfermagem: /^COREN-[A-Z]{2} \d{1,3}(\.?\d{3})*$/ }[m.kind]; // aceita 656174 ou 656.174
   if (!councilOk.test(m.council)) errors.push(`${who}: registro "${m.council}" fora do formato esperado`);
   if (m.rqe && !/^RQE \d+$/.test(m.rqe)) errors.push(`${who}: RQE "${m.rqe}" fora do formato "RQE 12345"`);
   if (m.rqe && m.kind !== 'medico') errors.push(`${who}: RQE só existe para médicos`);

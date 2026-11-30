@@ -40,16 +40,18 @@ function distance(a, b) {
   return d[a.length][b.length];
 }
 
-/** Todos os arquivos de imagem de public/ (inclusive subpastas), menos as pastas geradas. */
-export function listImages(dir = PUB, rel = '') {
+/**
+ * Todos os arquivos de imagem de public/ (inclusive subpastas). Nas pastas geradas (equipe/,
+ * clinica/, marca/) entram só os ORIGINAIS que alguém salvou lá (png/jpg), nunca os .webp gerados.
+ */
+export function listImages(dir = PUB, rel = '', generated = false) {
   const out = [];
   for (const name of readdirSync(dir)) {
     const full = path.join(dir, name);
     const r = rel ? `${rel}/${name}` : name;
     if (statSync(full).isDirectory()) {
-      if (!rel && GENERATED.has(name)) continue;
-      out.push(...listImages(full, r));
-    } else if (IMG.test(name)) out.push(r);
+      out.push(...listImages(full, r, generated || (!rel && GENERATED.has(name))));
+    } else if (IMG.test(name) && !(generated && /\.webp$/i.test(name))) out.push(r);
   }
   return out.sort();
 }

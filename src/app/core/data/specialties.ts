@@ -7,7 +7,7 @@ import { AreaId, membersOfArea } from './team';
 
 export type IconName =
   | 'ultrasound' | 'stethoscope' | 'briefcase' | 'skin' | 'child'
-  | 'thyroid' | 'heart' | 'flower' | 'leaf' | 'nurse' | 'ear' | 'cane';
+  | 'thyroid' | 'heart' | 'flower' | 'leaf' | 'nurse' | 'cupping' | 'ear' | 'cane';
 
 export type LifeStageId = 'infancia' | 'adulta' | 'trabalho' | 'maturidade';
 
@@ -72,9 +72,9 @@ const ALL: Specialty[] = [
     stages: ['infancia'],
   },
   {
-    id: 'enfermagem', name: 'Enfermagem', short: 'Enfermagem', icon: 'nurse',
-    description: 'Acolhimento e apoio da equipe de enfermagem durante o seu atendimento.',
-    stages: ['infancia', 'adulta', 'trabalho', 'maturidade'],
+    id: 'terapias', name: 'Ventosaterapia e massagem relaxante', short: 'Ventosaterapia e massagem', icon: 'cupping',
+    description: 'Sessões de ventosaterapia e massagem relaxante para aliviar tensões e cuidar do seu bem-estar.',
+    stages: ['adulta', 'trabalho', 'maturidade'],
   },
 ];
 
@@ -111,7 +111,7 @@ export const LIFE_STAGES: LifeStage[] = [
   },
 ];
 
-/** Áreas de uma fase (só as que existem no site). Enfermagem fica de fora dos chips das fases. */
+/** Áreas de uma fase (só as que existem no site). */
 export function specialtiesForStage(stage: LifeStageId): Specialty[] {
-  return SPECIALTIES.filter((s) => s.id !== 'enfermagem' && s.stages.includes(stage));
+  return SPECIALTIES.filter((s) => s.stages.includes(stage));
 }

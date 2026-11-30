@@ -16,7 +16,6 @@ const SCHEMA_SPECIALTY: Partial<Record<AreaId, string>> = {
   nutricao: 'https://schema.org/DietNutrition',
   ginecologia: 'https://schema.org/Gynecologic',
   pediatria: 'https://schema.org/Pediatric',
-  enfermagem: 'https://schema.org/Nursing',
 };
 
 export function buildJsonLd(faq: FaqItem[], abs: (p: string) => string): object {
@@ -85,7 +84,7 @@ function person(m: TeamMember, clinicId: string, abs: (p: string) => string): ob
   if (m.kind === 'medico') {
     if (specialties.length) base['medicalSpecialty'] = specialties;
   } else {
-    base['jobTitle'] = m.kind === 'nutricao' ? 'Nutricionista' : 'Enfermagem';
+    base['jobTitle'] = m.kind === 'nutricao' ? 'Nutricionista' : m.area;
   }
   return base;
 }

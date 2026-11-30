@@ -58,6 +58,7 @@ export const WHATSAPP = {
     professional: 'Olá! Gostaria de agendar uma consulta com {profissional}.',
     companies: 'Olá! Sou de uma empresa e gostaria de informações sobre medicina do trabalho.',
     ultrasound: `Olá! Gostaria de informações sobre os exames de ultrassonografia da ${SITE.name}.`,
+    therapy: `Olá! Vim pelo site da ${SITE.name} e gostaria de agendar uma sessão de ventosaterapia ou massagem relaxante.`,
     nursing: `Olá! Vim pelo site da ${SITE.name} e gostaria de falar com a equipe de enfermagem.`,
   },
 };
