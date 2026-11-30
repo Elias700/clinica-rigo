@@ -58,6 +58,10 @@ import { IconName } from '../core/data/specialties';
           <path pathLength="1" d="M16 20a8 8 0 0 1 16 0c0 6-6 7-6 13a5 5 0 0 1-10 0" />
           <path pathLength="1" d="M20 20a4 4 0 0 1 8 0" />
         }
+        @case ('nurse') {
+          <path pathLength="1" d="M24 8 11 13v10c0 9 5.6 14.6 13 17.5C31.4 37.6 37 32 37 23V13L24 8Z" />
+          <path pathLength="1" d="M24 18v12M18 24h12" />
+        }
         @default {
           <path pathLength="1" d="M20 40V12a4 4 0 0 1 8 0" />
           <path pathLength="1" d="M14 40h12" />

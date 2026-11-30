@@ -1,8 +1,8 @@
 // Gera as imagens otimizadas a partir dos originais de public/ (que nunca são sobrescritos).
 // Uso: npm run images
 //
-// IMPORTANTE: o mapeamento foto ↔ profissional abaixo espelha docs/equipe-mapeamento.md.
-// Só entram fotos com status ✅. Nunca associe uma foto por aparência.
+// IMPORTANTE: a associação foto ↔ profissional vem de scripts/team-photo-map.mjs (pelo nome do arquivo).
+// Só entram associações claras. Nunca associe uma foto por aparência.
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -33,16 +33,60 @@ async function responsive(input, outBase, pipeline = (s) => s) {
     .toFile(`${outBase}.webp`);
 }
 
+/**
+ * Onde está a pessoa no retrato recortado (PNG com transparência): topo da cabeça e centro
+ * horizontal da cabeça/ombros. Só lê o canal alfa; a foto não é alterada.
+ */
+async function subjectBox(src) {
+  const { data, info } = await sharp(src).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const opaque = (x, y) => data[y * W + x] > 128;
+  let top = 0;
+  for (let y = 0; y < H; y++) {
+    let n = 0;
+    for (let x = 0; x < W; x += 2) if (opaque(x, y)) n++;
+    if (n > 6) { top = y; break; }
+  }
+  // centro horizontal da cabeça: média das colunas opacas logo abaixo do topo
+  let sum = 0, count = 0;
+  for (let y = top; y < Math.min(H, top + Math.round(H * 0.18)); y += 2) {
+    for (let x = 0; x < W; x += 2) if (opaque(x, y)) { sum += x; count++; }
+  }
+  return { W, H, top, cx: count ? sum / count : W / 2 };
+}
+
+/** Recorte 4:5 com o topo da cabeça a 7% da altura e a cabeça centralizada: igual em todos os cards. */
 async function team() {
   const dir = path.join(PUB, 'equipe');
   await mkdir(dir, { recursive: true });
   for (const [id, file] of Object.entries(TEAM_PHOTOS)) {
     const src = path.join(PUB, file);
-    const { width, height } = await sharp(src).metadata();
-    const h = Math.min(height, Math.round((width * 5) / 4)); // recorte 4:5 a partir do topo (cabeça)
-    const cropped = await sharp(src).extract({ left: 0, top: 0, width, height: h }).png().toBuffer();
+    const { W, H, top, cx } = await subjectBox(src);
+    let ch = Math.round((W * 5) / 4);
+    let y = Math.round(top - ch * 0.07);
+    if (y + ch > H) { // pessoa mais baixa no quadro: aproxima em vez de deixar sobra vazia embaixo
+      ch = H - Math.max(0, y);
+    }
+    const cw = Math.round((ch * 4) / 5);
+    y = Math.round(top - ch * 0.07);
+    let x = Math.round(cx - cw / 2);
+    // margens que faltarem (cabeça muito no topo ou muito de lado) viram transparência
+    const pad = { top: Math.max(0, -y), bottom: Math.max(0, y + ch - H), left: Math.max(0, -x), right: Math.max(0, x + cw - W) };
+    const extended = await sharp(src)
+      .extend({ ...pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png().toBuffer();
+    const cropped = await sharp(extended)
+      .extract({ left: x + pad.left, top: y + pad.top, width: cw, height: ch })
+      .png().toBuffer();
     await responsive(cropped, path.join(dir, id));
-    console.log('equipe', id, `${width}x${h}`);
+    // avatar quadrado (rosto e ombros) para as fileiras de mini-avatares: 160px, leve
+    const side = Math.round(cw * 0.62);
+    await sharp(cropped)
+      .extract({ left: Math.round((cw - side) / 2), top: Math.round(ch * 0.015), width: side, height: side })
+      .resize(160, 160)
+      .webp({ quality: 80, alphaQuality: 85, effort: 5 })
+      .toFile(path.join(dir, `${id}-face.webp`));
+    console.log('equipe', id.padEnd(18), `${file} → ${cw}x${ch} (cabeça em y=${top})`);
   }
 }
 

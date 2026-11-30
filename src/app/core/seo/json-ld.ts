@@ -1,11 +1,24 @@
 import { CLINIC, SITE } from '../data/site-content';
 import { FaqItem } from '../data/faq';
-import { ACTIVE_TEAM, TeamMember, fullName, showsArea } from '../data/team';
+import { ACTIVE_TEAM, AreaId, TeamMember, fullName } from '../data/team';
+import { SPECIALTIES } from '../data/specialties';
 
 /**
- * JSON-LD (AGENTS.md seção 8). Sem campos inventados e sem avaliações.
- * medicalSpecialty só para especialidades com RQE confirmado.
+ * JSON-LD. Sem campos inventados e sem avaliações.
+ * Áreas: as da tabela oficial (prompt v2). `medicalSpecialty` usa a enumeração do schema.org
+ * quando existe uma equivalente; as demais vão em `knowsAbout`/`availableService` como texto.
  */
+const SCHEMA_SPECIALTY: Partial<Record<AreaId, string>> = {
+  dermatologia: 'https://schema.org/Dermatology',
+  'clinica-medica': 'https://schema.org/PrimaryCare',
+  endocrinologia: 'https://schema.org/Endocrine',
+  cardiologia: 'https://schema.org/Cardiovascular',
+  nutricao: 'https://schema.org/DietNutrition',
+  ginecologia: 'https://schema.org/Gynecologic',
+  pediatria: 'https://schema.org/Pediatric',
+  enfermagem: 'https://schema.org/Nursing',
+};
+
 export function buildJsonLd(faq: FaqItem[], abs: (p: string) => string): object {
   const clinicId = abs('/#clinica');
 
@@ -18,8 +31,6 @@ export function buildJsonLd(faq: FaqItem[], abs: (p: string) => string): object 
   if (CLINIC.streetAddress) address['streetAddress'] = `${CLINIC.streetAddress}, ${CLINIC.neighborhood}`;
   if (CLINIC.postalCode) address['postalCode'] = CLINIC.postalCode;
 
-  const rqeSpecialties = [...new Set(ACTIVE_TEAM.filter((m) => m.kind === 'medico' && showsArea(m)).map((m) => m.rqeSpecialty as string))];
-
   const clinic: Record<string, unknown> = {
     '@type': 'MedicalClinic',
     '@id': clinicId,
@@ -30,16 +41,18 @@ export function buildJsonLd(faq: FaqItem[], abs: (p: string) => string): object 
     image: abs('/og-image.jpg'),
     address,
     areaServed: `${CLINIC.neighborhood}, ${CLINIC.city} – ${CLINIC.state}`,
+    medicalSpecialty: [...new Set(SPECIALTIES.map((s) => SCHEMA_SPECIALTY[s.id]).filter(Boolean))],
+    availableService: SPECIALTIES.map((s) => ({ '@type': 'MedicalProcedure', name: s.name, description: s.description })),
   };
   if (SITE.url) clinic['url'] = SITE.url;
   if (CLINIC.geo) clinic['geo'] = { '@type': 'GeoCoordinates', latitude: CLINIC.geo.lat, longitude: CLINIC.geo.lng };
   if (CLINIC.phone) clinic['telephone'] = `+55${CLINIC.phone}`;
   if (CLINIC.openingHours.length) clinic['openingHours'] = CLINIC.openingHours.map((h) => `${h.days} ${h.hours}`);
-  if (rqeSpecialties.length) clinic['medicalSpecialty'] = rqeSpecialties;
   if (CLINIC.instagram) clinic['sameAs'] = [CLINIC.instagram];
   if (CLINIC.insurances.length) clinic['paymentAccepted'] = CLINIC.insurances.join(', ');
 
   const people = ACTIVE_TEAM.map((m) => person(m, clinicId, abs));
+  clinic['employee'] = people.map((p) => ({ '@id': (p as { '@id': string })['@id'] }));
 
   const graph: object[] = [
     clinic,
@@ -55,22 +68,24 @@ export function buildJsonLd(faq: FaqItem[], abs: (p: string) => string): object 
 }
 
 function person(m: TeamMember, clinicId: string, abs: (p: string) => string): object {
-  const council = m.council.split(' ')[0]; // CRM, CRM-BA, CRN, COREN-BA
+  const council = m.council.split(' ')[0]; // CRM-BA, CRN, COREN-BA
   const identifiers: object[] = [{ '@type': 'PropertyValue', propertyID: council, value: m.council }];
   if (m.rqe) identifiers.push({ '@type': 'PropertyValue', propertyID: 'RQE', value: m.rqe });
 
   const base: Record<string, unknown> = {
     '@type': m.kind === 'medico' ? 'Physician' : 'Person',
+    '@id': abs(`/#${m.id}`),
     name: fullName(m),
     identifier: identifiers,
+    knowsAbout: m.area,
     worksFor: { '@id': clinicId },
-    memberOf: { '@id': clinicId },
   };
   if (m.photo) base['image'] = abs(m.photo);
+  const specialties = m.areas.map((a) => SCHEMA_SPECIALTY[a]).filter(Boolean);
   if (m.kind === 'medico') {
-    if (showsArea(m)) base['medicalSpecialty'] = m.rqeSpecialty;
+    if (specialties.length) base['medicalSpecialty'] = specialties;
   } else {
-    base['jobTitle'] = m.profession;
+    base['jobTitle'] = m.kind === 'nutricao' ? 'Nutricionista' : 'Enfermagem';
   }
   return base;
 }

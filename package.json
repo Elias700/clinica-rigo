@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:clinica-rigo-rigno": "node dist/clinica-rigo-rigno/server/server.mjs",
-    "images": "node scripts/process-images.mjs",
+    "images": "node --experimental-strip-types --no-warnings scripts/process-images.mjs",
+    "photos": "node --experimental-strip-types --no-warnings scripts/team-photo-map.mjs",
     "test:team": "node --experimental-strip-types --no-warnings scripts/check-team.mjs",
     "prebuild": "npm run test:team",
     "seo:launch": "node scripts/seo-launch.mjs"

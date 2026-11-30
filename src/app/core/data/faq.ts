@@ -1,5 +1,5 @@
 import { CLINIC } from './site-content';
-import { VISIBLE_SPECIALTIES } from './specialties';
+import { SPECIALTIES } from './specialties';
 
 /** TODO: revisão da clínica — conferir todas as respostas antes do lançamento. */
 export interface FaqItem {
@@ -25,7 +25,7 @@ export function buildFaq(): FaqItem[] {
     },
     {
       q: 'Quais especialidades a clínica atende?',
-      a: `Hoje, a clínica oferece atendimento em ${listPt(VISIBLE_SPECIALTIES.map((s) => s.name.toLowerCase()))}. Se tiver dúvida sobre qual profissional procurar, fale com a nossa equipe pelo WhatsApp.`,
+      a: `Hoje, a clínica oferece atendimento em ${listPt(SPECIALTIES.map((s) => s.name.toLowerCase()))}. Se tiver dúvida sobre qual profissional procurar, fale com a nossa equipe pelo WhatsApp.`,
     },
     {
       q: 'A clínica atende crianças e idosos?',

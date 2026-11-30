@@ -1,48 +1,39 @@
-@let m = member();
-<article class="card" [attr.aria-labelledby]="headingId()">
-  <div class="card__media">
-    <div class="card__photo" appImageMask>
-      @if (m.photo) {
-        <img
-          [ngSrc]="m.photo"
-          [alt]="m.photoAlt"
-          width="640"
-          height="800"
-          sizes="(min-width: 1280px) 300px, (min-width: 768px) 30vw, 78vw"
-          [priority]="priority()"
-        />
-      } @else {
-        <div class="card__initials" role="img" [attr.aria-label]="'Avatar de ' + name() + ' (foto em breve)'">
-          <span aria-hidden="true">{{ initials() }}</span>
-        </div>
-      }
-    </div>
+<article class="tc" [class.tc--placeholder]="!member().photo" [attr.aria-label]="name()">
+  <div class="tc__media" appImageMask [maskDelay]="maskDelay()">
+    @if (member().photo; as photo) {
+      <img [ngSrc]="photo" [alt]="member().photoAlt" fill [sizes]="sizes()" [priority]="priority()" />
+    } @else {
+      <div class="tc__ph" role="img" [attr.aria-label]="'Iniciais de ' + name()">
+        <span aria-hidden="true">{{ initials() }}</span>
+      </div>
+    }
+  </div>
+  <div class="tc__shade" aria-hidden="true"></div>
 
-    <!-- Cortina sálvia (desktop, hover/foco): registro e agendamento -->
-    <div class="card__curtain">
-      <p class="card__council">{{ m.council }}</p>
-      @if (m.bio) {
-        <p class="card__bio">{{ m.bio }}</p>
-      }
+  <div class="tc__body">
+    <span class="tc__chip">{{ member().area }}</span>
+    @if (headingLevel() === 2) {
+      <h2 class="tc__name">{{ name() }}</h2>
+    } @else {
+      <h3 class="tc__name">{{ name() }}</h3>
+    }
+    <p class="tc__reg">{{ registry() }}</p>
+
+    <div class="tc__actions">
       <app-whatsapp-button
-        [context]="{ kind: 'professional', message: m.whatsappMessage }"
+        [place]="place() + '-' + member().id"
         [label]="ctaLabel()"
         [ariaLabel]="ctaAria()"
-        place="equipe"
+        [context]="context()"
+        variant="light"
         size="sm"
         [block]="true"
       />
-    </div>
-  </div>
-
-  <div class="card__body">
-    <h3 class="card__name" [id]="headingId()">{{ name() }}</h3>
-    <p class="card__meta">
-      {{ m.profession }}
-      @if (area()) {
-        <span class="card__area"> · {{ area() }}</span>
+      @if (showProfile()) {
+        <button type="button" class="tc__profile" (click)="open($event)" [attr.aria-label]="'Ver perfil de ' + name()" aria-haspopup="dialog">
+          Ver perfil <app-icon name="arrow-right" [size]="16" />
+        </button>
       }
-    </p>
-    <p class="card__council card__council--static">{{ m.council }}</p>
+    </div>
   </div>
 </article>

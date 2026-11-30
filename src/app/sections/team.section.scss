@@ -1,81 +1,128 @@
 .team {
-  overflow: clip;
+  overflow: hidden;
 }
 
-.team__head {
-  display: grid;
-  gap: var(--space-m);
-  align-items: end;
-  margin-bottom: var(--space-l);
-
-  em {
-    color: var(--color-sage-deep);
-  }
-
-  @media (min-width: 1024px) {
-    grid-template-columns: 1fr 1fr;
-  }
+.team__blob {
+  top: 8%;
+  right: -12%;
+  width: min(640px, 70vw);
+  height: min(640px, 70vw);
 }
 
-.team__intro {
-  max-width: 40ch;
-}
-
-// ---------- Filtro ----------
 .filter {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.5rem;
   margin-bottom: var(--space-l);
 }
 
 .filter__btn {
-  min-height: 46px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
+  min-height: 44px;
+  padding-inline: 1.05rem;
   background: var(--color-bg);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  color: var(--color-ink);
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color var(--dur-s) var(--ease-out), color var(--dur-s) var(--ease-out), box-shadow var(--dur-s);
-
-  &:hover {
-    box-shadow: inset 0 0 0 1.5px var(--color-sage-deep);
-  }
 
   &[aria-pressed='true'] {
-    background: var(--color-sage-deep);
-    color: var(--color-white);
-    box-shadow: none;
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-bg);
   }
 }
 
-// ---------- Grade ----------
-.grid {
+// ---------- Grid editorial ----------
+.tg {
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: var(--space-m);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
 }
 
-app-team-card.is-hidden {
+.tg__item {
+  min-width: 0;
+
+  &.is-out {
+    display: none !important;
+  }
+}
+
+// Ritmo: o card do meio de cada linha desce um pouco (só com a equipe toda, sem filtro)
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tg:not(.tg--filtered) .tg__item:nth-child(2n) {
+    transform: translateY(40px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(3n + 2) {
+    transform: translateY(56px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .tg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(3n + 2) {
+    transform: none;
+  }
+
+  .tg:not(.tg--filtered) .tg__item:nth-child(4n + 2),
+  .tg:not(.tg--filtered) .tg__item:nth-child(4n + 3) {
+    transform: translateY(56px);
+  }
+}
+
+.tg:not(.tg--filtered) {
+  @media (min-width: 640px) {
+    padding-bottom: 56px;
+  }
+}
+
+.tg__dots {
   display: none;
 }
 
-// Celular: carrossel com swipe (scroll-snap nativo, acessível por teclado e leitor de tela)
-@media (max-width: 767px) {
-  .grid {
-    grid-auto-flow: column;
-    grid-auto-columns: min(78vw, 320px);
+// ---------- Celular: carrossel com swipe e indicadores ----------
+@media (max-width: 639px) {
+  .tg__wrap {
+    padding-inline: 0;
+  }
+
+  .tg {
+    display: flex;
     gap: 14px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 4px var(--gutter) 20px;
     overflow-x: auto;
+    padding-inline: var(--gutter);
+    padding-bottom: 4px;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
     overscroll-behavior-x: contain;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .tg__item {
+    flex: 0 0 min(82vw, 340px);
+    scroll-snap-align: start;
+  }
+
+  .filter {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -83,51 +130,43 @@ app-team-card.is-hidden {
     }
   }
 
-  app-team-card {
-    scroll-snap-align: start;
-    height: 100%;
+  .filter__btn {
+    flex: none;
   }
 
-  .team__swipe {
-    margin-top: 4px;
-    font-size: var(--fs-small);
-    font-weight: 600;
-  }
-}
-
-@media (min-width: 768px) {
-  .team__swipe {
-    display: none;
+  .tg__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 1.25rem;
+    padding-inline: var(--gutter);
   }
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+  .tg__dot {
+    position: relative;
+    width: 28px;
+    height: 32px;
+    border: 0;
+    background: none;
+    cursor: pointer;
 
-// Desktop: grade assimétrica (coluna do meio deslocada)
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-l) var(--space-m);
-    padding-bottom: var(--space-xl);
-  }
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-sage-soft);
+      transform: translate(-50%, -50%);
+      transition: width var(--dur-s) var(--ease-out), background-color var(--dur-s) var(--ease-out);
+    }
 
-  app-team-card:nth-child(3n + 2 of :not(.is-hidden)) {
-    transform: translateY(var(--space-xl));
-  }
-}
-
-@media (min-width: 1440px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  app-team-card:nth-child(3n + 2 of :not(.is-hidden)) {
-    transform: none;
-  }
-
-  app-team-card:nth-child(2n of :not(.is-hidden)) {
-    transform: translateY(var(--space-xl));
+    &.is-active::before {
+      width: 22px;
+      background: var(--color-sage-deep);
+    }
   }
 }
