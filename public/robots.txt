@@ -1,0 +1,4 @@
+# Pré-lançamento: o site ainda não deve ser indexado (SITE.launched = false).
+# Ao lançar, rode: npm run seo:launch -- https://SEU-DOMINIO  (gera robots.txt e sitemap.xml)
+User-agent: *
+Disallow: /

@@ -1,59 +1,62 @@
-# ClinicaRigoRigno
+# Clínica Rigno — landing page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
+Angular 21 (SSR + pré-renderização), GSAP e Lenis. Regras do projeto: [AGENTS.md](AGENTS.md).
+Documentos de apoio: [docs/](docs/) (análise do clone, mapeamento da equipe, curadoria de imagens, prints).
 
-## Development server
+## Comandos
 
-To start a local development server, run:
+| Comando | O que faz |
+|---|---|
+| `npm start` | Servidor de desenvolvimento em `http://localhost:4200` |
+| `npm run build` | Build de produção (roda antes o teste da equipe) |
+| `npm run serve:ssr:clinica-rigo-rigno` | Sobe o build (`PORT=4000` por padrão) |
+| `npm run images` | Regera fotos da equipe, logos, favicons e imagem de compartilhamento |
+| `npm run test:team` | Confere foto ↔ profissional, nomes, RQE (bloqueia o build se falhar) |
+| `npm run seo:launch -- https://dominio` | Prepara o lançamento (ver abaixo) |
 
-```bash
-ng serve
-```
+Todo o conteúdo editável fica em `src/app/core/data/`. Nada de texto de clínica espalhado pelos componentes.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## WhatsApp
 
-## Code scaffolding
+Arquivo: `src/app/core/data/site-content.ts`, objeto `WHATSAPP`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Número:** `number: '5571999999999'` (DDI 55 + DDD + número, só dígitos). Todos os botões do site, mais o botão flutuante, passam a usar esse número automaticamente.
+- **Mensagens:** em `messages`. `{especialidade}` e `{profissional}` são trocados pelo nome certo em cada botão.
+- Enquanto o número estiver vazio, os botões abrem o WhatsApp com a mensagem pronta e sem destinatário (o site nunca mostra "TODO" na tela).
 
-```bash
-ng generate component component-name
-```
+## Editar um profissional
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Arquivo: `src/app/core/data/team.ts`. Cada pessoa tem:
 
-```bash
-ng generate --help
-```
+- `name`, `title` (`'Dra.'`, `'Dr.'` ou `''` para quem não é médico), `profession`, `council` (ex.: `'CRM-BA 12345'`);
+- `rqe` **e** `rqeSpecialty`: a especialidade médica só aparece no site quando os dois estão preenchidos (regra do CFM);
+- `whatsappMessage`, `order` (ordem no grid) e `enabled` (`false` esconde sem apagar).
 
-## Building
+**Trocar ou adicionar foto** (a troca de foto entre profissionais é o pior erro possível):
 
-To build the project run:
+1. Coloque o retrato em `public/` com o nome da pessoa no arquivo, ex.: `dra.lara-rigno.png`.
+2. Em `scripts/team-photo-map.mjs`, adicione `'lara-rigno': 'dra.lara-rigno.png'`.
+3. Rode `npm run images`.
+4. Em `team.ts`, ponha `photo: '/equipe/lara-rigno.webp'`.
+5. Rode `npm run test:team`. Ele recusa a foto se o nome do arquivo não bater com o nome da pessoa.
 
-```bash
-ng build
-```
+## Lançamento
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. Preencha o número do WhatsApp e os dados da clínica (`CLINIC` em `site-content.ts`).
+2. Rode `npm run seo:launch -- https://www.dominio-da-clinica.com.br`. Ele:
+   - liga a indexação (`SITE.launched = true`, `SITE.url`);
+   - gera `public/robots.txt` liberado e `public/sitemap.xml`;
+   - libera o domínio no servidor SSR (`angular.json → security.allowedHosts`).
 
-## Running unit tests
+   Ele recusa lançar se o número do WhatsApp estiver vazio.
+3. Rode `npm run build` e publique `dist/clinica-rigo-rigno/`. O servidor Node já comprime as respostas e define o cache.
+4. Envie o sitemap no Google Search Console.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Antes do lançamento o site sai com `noindex, nofollow` e um `robots.txt` que bloqueia tudo.
 
-```bash
-ng test
-```
+## Observações técnicas
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/clone/` é só referência e fica fora do build (`tsconfig.app.json`).
+- As seções abaixo do hero chegam completas no HTML (SEO e navegação sem JavaScript) e só hidratam ao entrar na tela (`@defer (hydrate on viewport)`).
+- As animações respeitam `prefers-reduced-motion`. Sem JavaScript, tudo fica visível.
+- Os PNGs originais em `public/` também são publicados. Se não quiser expô-los, mova-os para fora de `public/` depois de rodar `npm run images`.

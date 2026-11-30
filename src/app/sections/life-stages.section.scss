@@ -1,0 +1,142 @@
+.stages {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-sage-mist) 100%);
+  overflow: clip;
+}
+
+.stages__inner {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.stages__head {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 760px;
+
+  em {
+    color: var(--color-sage-deep);
+  }
+}
+
+.stages__track {
+  position: relative;
+}
+
+.stages__line {
+  display: none;
+  color: var(--color-sage);
+}
+
+.stages__list {
+  position: relative;
+  display: grid;
+  gap: var(--space-l);
+  padding-left: 36px;
+
+  // linha do tempo vertical (celular)
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background: var(--color-sage);
+  }
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.stage__dot {
+  position: absolute;
+  left: -36px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-sage-deep);
+  box-shadow: 0 0 0 6px rgba(146, 164, 155, 0.25);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+}
+
+.stage__num {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-gold-text);
+}
+
+.stage__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  font-weight: 380;
+  line-height: 1.1;
+}
+
+.stage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+
+  li {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+}
+
+// Desktop: 4 momentos lado a lado, ligados pelo fio
+@media (min-width: 1024px) {
+  .stages {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .stages__inner {
+    width: 100%;
+  }
+
+  .stages__line {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -51px;
+    width: 100%;
+    height: 120px;
+  }
+
+  .stages__list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-m);
+    padding-left: 0;
+    padding-top: 40px;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .stage__dot {
+    left: 0;
+    top: -49px;
+  }
+}

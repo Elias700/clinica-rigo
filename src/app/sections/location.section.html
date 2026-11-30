@@ -1,0 +1,122 @@
+<section class="section loc" id="localizacao" data-thread="left" aria-labelledby="localizacao-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <div class="container loc__grid">
+    <div class="loc__info">
+      <h2 id="localizacao-title" class="h2" appSplitText>Estamos em <em>Piatã</em></h2>
+
+      <address class="loc__address" appReveal>
+        @if (clinic.streetAddress) {
+          <span>{{ clinic.streetAddress }}</span>
+        }
+        <span>{{ clinic.neighborhood }}, {{ clinic.city }} – {{ clinic.state }}</span>
+        @if (clinic.postalCode) {
+          <span>CEP {{ clinic.postalCode }}</span>
+        }
+      </address>
+
+      @if (clinic.openingHours.length) {
+        <dl class="loc__hours" appReveal>
+          @for (h of clinic.openingHours; track h.days) {
+            <div><dt>{{ h.days }}</dt><dd>{{ h.hours }}</dd></div>
+          }
+        </dl>
+      }
+
+      @if (clinic.insurances.length) {
+        <div class="loc__ins" appReveal>
+          <h3 class="loc__sub">Convênios</h3>
+          <ul role="list">
+            @for (i of clinic.insurances; track i) {
+              <li>{{ i }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="loc__actions" appReveal>
+        <app-whatsapp-button place="localizacao" label="Agendar pelo WhatsApp" />
+        @if (hasAddress) {
+          <a class="btn btn--ghost btn--sm" [href]="mapsUrl" target="_blank" rel="noopener" data-cta="como-chegar-google">Como chegar (Google Maps)</a>
+          <a class="btn btn--ghost btn--sm" [href]="wazeUrl" target="_blank" rel="noopener" data-cta="como-chegar-waze">Waze</a>
+        } @else {
+          <p class="loc__note">Peça a localização exata pelo WhatsApp.</p>
+        }
+      </div>
+
+      <figure class="loc__photo" appImageMask>
+        <img ngSrc="/clinica/recepcao.webp" alt="Recepção da clínica, com a logo dourada na parede e o balcão de madeira"
+          width="393" height="662" sizes="(min-width: 1024px) 260px, 50vw" />
+      </figure>
+    </div>
+
+    <div class="loc__side">
+      @if (mapEmbed) {
+        <div class="loc__map" appReveal>
+          <iframe [src]="mapEmbed" title="Mapa com a localização da clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      }
+
+      <form class="form" (ngSubmit)="submit()" [formGroup]="form" novalidate appReveal aria-labelledby="form-title">
+        <h3 id="form-title" class="form__title">Prefere que a gente entre em contato?</h3>
+        <p class="form__hint">Deixe seu nome e telefone. Não informe dados de saúde aqui.</p>
+
+        <div class="field">
+          <label for="f-name">Nome</label>
+          <input id="f-name" type="text" formControlName="name" autocomplete="name"
+            [attr.aria-invalid]="invalid('name')" aria-describedby="f-name-err" />
+          @if (invalid('name')) {
+            <p id="f-name-err" class="field__err">Informe seu nome.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="f-phone">Telefone com DDD</label>
+          <input id="f-phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel"
+            [attr.aria-invalid]="invalid('phone')" aria-describedby="f-phone-err" />
+          @if (invalid('phone')) {
+            <p id="f-phone-err" class="field__err">Informe um telefone válido, com DDD.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="f-interest">Especialidade ou profissional (opcional)</label>
+          <select id="f-interest" formControlName="interest">
+            <option value="">Selecione</option>
+            @for (i of interests; track i) {
+              <option [value]="i">{{ i }}</option>
+            }
+          </select>
+        </div>
+
+        <fieldset class="field field--radios">
+          <legend>Melhor período (opcional)</legend>
+          <label><input type="radio" formControlName="period" value="Manhã" /> Manhã</label>
+          <label><input type="radio" formControlName="period" value="Tarde" /> Tarde</label>
+        </fieldset>
+
+        <div class="field field--check">
+          <label>
+            <input type="checkbox" formControlName="consent" [attr.aria-invalid]="invalid('consent')" aria-describedby="f-consent-err" />
+            <span>Autorizo o uso dos meus dados para retorno do contato, conforme a
+              <a routerLink="/politica-de-privacidade">política de privacidade</a>.</span>
+          </label>
+          @if (invalid('consent')) {
+            <p id="f-consent-err" class="field__err">É preciso autorizar para enviarmos o pedido.</p>
+          }
+        </div>
+
+        <button class="btn btn--block" type="submit" [disabled]="status() === 'sending'">
+          {{ usesWhatsapp ? 'Enviar pelo WhatsApp' : status() === 'sending' ? 'Enviando…' : 'Enviar pedido de contato' }}
+        </button>
+
+        <p class="form__status" aria-live="polite">
+          @switch (status()) {
+            @case ('ok') { Pedido enviado. A nossa equipe vai entrar em contato. }
+            @case ('whatsapp') { Abrimos o WhatsApp com os seus dados. É só tocar em enviar. }
+            @case ('error') { Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp. }
+          }
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

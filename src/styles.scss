@@ -1,0 +1,9 @@
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/buttons';
+@use 'styles/motion';
+
+// Fontes locais com licença livre (SIL OFL), servidas pelo próprio site.
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/manrope/index.css';

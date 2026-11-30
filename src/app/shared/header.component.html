@@ -1,0 +1,48 @@
+<div class="bar container" (keydown)="trap($event)">
+  <a class="logo" href="/#inicio" (click)="goTop($event)" [attr.aria-label]="siteName + ', início'">
+    <img src="/marca/logo-horizontal.webp" alt="" width="319" height="128" />
+  </a>
+
+  <nav class="nav" aria-label="Principal">
+    <ul role="list">
+      @for (l of links; track l.href) {
+        <li><a [href]="'/' + l.href" (click)="go($event, l.href)">{{ l.label }}</a></li>
+      }
+    </ul>
+  </nav>
+
+  <div class="actions">
+    <app-whatsapp-button place="header" label="Agendar consulta" size="sm" />
+  </div>
+
+  <button
+    #toggle
+    class="toggle"
+    type="button"
+    [attr.aria-expanded]="open()"
+    aria-controls="menu-mobile"
+    [attr.aria-label]="open() ? 'Fechar menu' : 'Abrir menu'"
+    (click)="toggleMenu()"
+  >
+    <span class="toggle__bars" aria-hidden="true"><span></span><span></span></span>
+  </button>
+
+  <div
+    #menu
+    id="menu-mobile"
+    class="menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [attr.inert]="open() ? null : ''"
+  >
+    <ul role="list" class="menu__list">
+      @for (l of links; track l.href; let i = $index) {
+        <li [style.--i]="i"><a [href]="'/' + l.href" (click)="go($event, l.href)">{{ l.label }}</a></li>
+      }
+    </ul>
+    <div class="menu__cta">
+      <app-whatsapp-button place="menu" label="Agendar consulta" size="lg" [block]="true" />
+    </div>
+  </div>
+</div>

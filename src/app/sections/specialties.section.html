@@ -1,0 +1,46 @@
+<section class="section specialties" id="especialidades" data-thread="right" aria-labelledby="especialidades-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+
+  <div class="container specialties__head">
+    <h2 id="especialidades-title" class="h2" appSplitText>Áreas de atendimento</h2>
+    <p class="lead specialties__intro" appReveal>
+      Consultas e exames num só lugar, em Piatã. Escolha a área e agende pelo WhatsApp.
+    </p>
+  </div>
+
+  <!-- Faixa com os nomes, reagindo à velocidade da rolagem -->
+  <div class="marquee" appMarquee [marqueeSpeed]="48" aria-hidden="true">
+    <div class="marquee__track">
+      @for (round of [0, 1]; track round) {
+        <div class="marquee__group">
+          @for (n of names; track n) {
+            <span class="marquee__item">{{ n }}</span>
+            <span class="marquee__dot"></span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="grid" role="list" appReveal="children" [revealStagger]="0.06">
+      @for (s of items; track s.id; let i = $index) {
+        <li class="sp-card" [class.sp-card--offset]="i % 3 === 1">
+          <span class="sp-card__icon"><app-specialty-icon [name]="s.icon" /></span>
+          <h3 class="sp-card__name">{{ s.name }}</h3>
+          <p class="sp-card__text">{{ s.description }}</p>
+          <div class="sp-card__cta">
+            <app-whatsapp-button
+              [context]="{ kind: 'specialty', specialty: s.name }"
+              label="Agendar"
+              [ariaLabel]="'Agendar ' + s.name.toLowerCase() + ' pelo WhatsApp (abre em nova aba)'"
+              place="especialidade"
+              variant="ghost"
+              size="sm"
+            />
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

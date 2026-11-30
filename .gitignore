@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Referência local do site clonado (132 MB): nunca vai para o bundle nem para o git
+/src/clone/

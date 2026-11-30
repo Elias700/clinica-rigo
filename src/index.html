@@ -1,13 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>ClinicaRigoRigno</title>
+  <title>Clínica Rigno | Clínica Médica em Piatã, Salvador</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2E3A34">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=1">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+  <script>
+    // Animações: o estado "escondido" só existe com JS e sem prefers-reduced-motion.
+    (function () {
+      var d = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      d.classList.add('js-anim');
+      try {
+        if (!sessionStorage.getItem('intro-seen')) {
+          d.classList.add('intro-play');
+          sessionStorage.setItem('intro-seen', '1');
+        }
+      } catch (e) {}
+      // Segurança: se as animações não iniciarem, mostra tudo.
+      setTimeout(function () {
+        if (!d.classList.contains('anim-ready')) d.classList.remove('js-anim');
+      }, 4000);
+    })();
+  </script>
+  <style>
+    /* Intro (≤ 1s, uma vez por sessão). CSS puro: não depende do JS nem atrasa o LCP. */
+    .intro { display: none; }
+    .intro-play .intro {
+      display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999;
+      background: #2E3A34; pointer-events: none;
+      animation: intro-out .5s cubic-bezier(.75,0,.25,1) .45s forwards;
+    }
+    .intro img { width: 72px; height: auto; opacity: 0; animation: intro-mark .45s cubic-bezier(.25,1,.5,1) forwards; }
+    @keyframes intro-mark { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes intro-out {
+      from { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+      to { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); visibility: hidden; }
+    }
+  </style>
 </head>
 <body>
+  <div class="intro" aria-hidden="true"><img src="/marca/monograma.webp" alt="" width="162" height="216"></div>
   <app-root></app-root>
 </body>
 </html>

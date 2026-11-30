@@ -1,0 +1,33 @@
+<section class="section team section--white" id="equipe" data-thread="right" aria-labelledby="equipe-title">
+  <span class="thread-divider" appReveal="grow" aria-hidden="true"></span>
+  <div class="container">
+    <div class="team__head">
+      <h2 id="equipe-title" class="h2" appSplitText>Quem cuida <em>de você</em></h2>
+      <p class="lead team__intro" appReveal>
+        Médicos, nutricionista e enfermagem trabalhando juntos. Escolha o profissional e agende direto pelo WhatsApp.
+      </p>
+    </div>
+
+    <div class="filter" role="group" aria-label="Filtrar equipe por área" appReveal>
+      @for (g of groups; track g) {
+        <button type="button" class="filter__btn" [attr.aria-pressed]="active() === g" (click)="select(g)">
+          {{ g }}
+        </button>
+      }
+    </div>
+    <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
+
+    <div #grid class="grid" role="list">
+      @for (x of members; track x.m.id; let i = $index) {
+        <app-team-card
+          role="listitem"
+          [member]="x.m"
+          [group]="x.group"
+          [class.is-hidden]="!isVisible(x.group)"
+          [attr.aria-hidden]="isVisible(x.group) ? null : 'true'"
+        />
+      }
+    </div>
+    <p class="team__swipe" aria-hidden="true">Deslize para ver toda a equipe →</p>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+// Design tokens — AGENTS.md seção 5.
+// Sálvia e dourado NUNCA como cor de texto sobre fundo claro.
+:root {
+  // Cores do cliente
+  --color-bg: #f5f2e6;
+  --color-sage: #92a49b;
+  --color-gold: #d0c396;
+  // Derivadas (contraste)
+  --color-ink: #2e3a34; // texto (10.6:1 no creme) e seções escuras
+  --color-sage-deep: #4f6359; // botões e links (branco sobre ele: 6.4:1)
+  --color-gold-text: #7a6b3a; // destaques pequenos no creme (4.7:1)
+  --color-white: #ffffff;
+  // Apoio (fundos, nunca texto)
+  --color-sage-soft: #c9d3cd;
+  --color-sage-mist: #e4e9e3;
+  --color-cream-deep: #ebe5d0;
+  --color-ink-2: #26302b;
+  --color-line: rgba(46, 58, 52, 0.14);
+
+  // Tipografia
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-body: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem); // 17 → 19px
+  --fs-small: 1rem; // mínimo 16px
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --fs-h2: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem);
+  --fs-display: clamp(2.75rem, 1.4rem + 5.6vw, 6.5rem);
+  --lh-tight: 1.04;
+  --lh-body: 1.65;
+
+  // Espaços fluidos
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --space-l: clamp(2rem, 1.6rem + 1.8vw, 3.5rem);
+  --space-xl: clamp(3rem, 2.2rem + 3.4vw, 6rem);
+  --space-section: clamp(5rem, 3.6rem + 6vw, 10rem);
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --container: 1320px;
+
+  // Formas
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 32px;
+  --radius-arch: 999px 999px 24px 24px;
+  --shadow-card: 0 1px 2px rgba(46, 58, 52, 0.06), 0 18px 40px -22px rgba(46, 58, 52, 0.28);
+  --shadow-lift: 0 2px 4px rgba(46, 58, 52, 0.06), 0 28px 50px -24px rgba(46, 58, 52, 0.36);
+
+  // Movimento (curvas do clone, ritmo mais curto — docs/clone-analysis.md)
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  --ease-dive: cubic-bezier(0.6, 0, 0, 1);
+  --dur-s: 0.35s;
+  --dur-m: 0.6s;
+  --dur-l: 0.85s;
+
+  --header-h: 72px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 64px;
+  }
+}

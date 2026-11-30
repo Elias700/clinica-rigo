@@ -1,0 +1,63 @@
+// Estados iniciais das animações.
+// Só valem sob html.js-anim, que o script inline do index.html adiciona quando o JS roda
+// e NÃO há prefers-reduced-motion. Sem JS, com movimento reduzido ou na impressão: tudo visível.
+
+.js-anim {
+  [data-reveal]:not([data-reveal='children']),
+  [data-reveal='children'] > * {
+    opacity: 0;
+  }
+
+  [data-split] {
+    visibility: hidden;
+  }
+
+  [data-mask] {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  [data-organic-mask] {
+    clip-path: circle(0% at 50% 60%);
+  }
+}
+
+// Segurança: depois que as animações iniciam, o serviço adiciona .anim-ready.
+// Se algo falhar, o script inline remove .js-anim após alguns segundos.
+
+@media print {
+  .js-anim [data-reveal],
+  .js-anim [data-reveal] > *,
+  .js-anim [data-split],
+  .js-anim [data-mask],
+  .js-anim [data-organic-mask] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .site-header,
+  .wa-fab,
+  .intro {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Linhas do SplitText com máscara
+.split-line-mask {
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}

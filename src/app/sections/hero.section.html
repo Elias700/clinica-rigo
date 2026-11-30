@@ -1,0 +1,35 @@
+<section class="hero" id="inicio" data-fab-after aria-labelledby="hero-h1">
+  <div class="hero__shapes" aria-hidden="true">
+    <span class="shape shape--sage" appParallax="14"></span>
+    <span class="shape shape--gold" appParallax="22"></span>
+    <span class="shape shape--ring" appParallax="8"></span>
+  </div>
+
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="display hero__title">
+        <span class="ln" style="--d: 0.05s"><span>Saúde e bem-estar</span></span>
+        <span class="ln" style="--d: 0.15s"><span>com atendimento</span></span>
+        <span class="ln" style="--d: 0.25s"><span><em data-thread="title">humanizado.</em></span></span>
+      </p>
+      <h1 id="hero-h1" class="hero__h1 rise" style="--d: 0.4s">Clínica médica em Piatã, Salvador</h1>
+      <p class="hero__support lead rise" style="--d: 0.5s">
+        Uma equipe multiprofissional que acompanha você e a sua família, da infância à maturidade.
+      </p>
+      <div class="hero__ctas rise" style="--d: 0.6s">
+        <app-whatsapp-button place="hero" label="Agendar consulta" size="lg" />
+        <a class="text-link hero__team-link" href="#equipe" (click)="goTeam($event)">Conheça a equipe</a>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      @for (a of arches; track a.src; let i = $index) {
+        <div class="arch-wrap arch-wrap--{{ i + 1 }}" [appParallax]="i === 1 ? 5 : 9">
+          <figure class="arch" [style.--d]="0.15 + i * 0.12 + 's'">
+            <img [ngSrc]="a.src" [alt]="a.alt" fill [priority]="i === 1" sizes="(min-width: 1024px) 22vw, 34vw" />
+          </figure>
+        </div>
+      }
+    </div>
+  </div>
+</section>

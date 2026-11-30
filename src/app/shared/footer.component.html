@@ -1,0 +1,58 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="/marca/logo-horizontal.webp" alt="" width="319" height="128" class="footer__logo" />
+      <p class="footer__tagline">{{ site.tagline }}</p>
+      <app-whatsapp-button place="rodape" label="Agendar pelo WhatsApp" />
+    </div>
+
+    <nav class="footer__col" aria-label="Links rápidos">
+      <h2 class="footer__title">Navegação</h2>
+      <ul role="list">
+        @for (l of links; track l.href) {
+          <li><a [href]="'/' + l.href">{{ l.label }}</a></li>
+        }
+        <li><a routerLink="/politica-de-privacidade">Política de privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Onde estamos</h2>
+      <address>
+        @if (clinic.streetAddress) {
+          {{ clinic.streetAddress }}<br />
+        }
+        {{ clinic.neighborhood }}, {{ clinic.city }} – {{ clinic.state }}
+        @if (clinic.postalCode) {
+          <br />CEP {{ clinic.postalCode }}
+        }
+      </address>
+      @for (h of clinic.openingHours; track h.days) {
+        <p class="footer__hours">{{ h.days }}: {{ h.hours }}</p>
+      }
+      @if (clinic.instagram) {
+        <p><a [href]="clinic.instagram" target="_blank" rel="noopener">Instagram</a></p>
+      }
+    </div>
+  </div>
+
+  <div class="container footer__legal">
+    @if (hasLegal) {
+      <p>
+        @if (clinic.technicalDirector; as td) {
+          Diretor(a) técnico(a): {{ td.name }} · {{ td.crm }}
+          @if (td.rqe) {
+            · {{ td.rqe }}
+          }
+        }
+        @if (clinic.cnpj) {
+          <span> · CNPJ {{ clinic.cnpj }}</span>
+        }
+        @if (clinic.crmRegistration) {
+          <span> · Registro no CRM-BA {{ clinic.crmRegistration }}</span>
+        }
+      </p>
+    }
+    <p>© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
+  </div>
+</footer>

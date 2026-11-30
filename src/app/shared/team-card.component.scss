@@ -1,0 +1,162 @@
+:host {
+  display: block;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-l);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-m) var(--ease-out), transform var(--dur-m) var(--ease-out);
+}
+
+.card__media {
+  position: relative;
+  margin: 12px 12px 0;
+  border-radius: 999px 999px var(--radius-m) var(--radius-m);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 100%, var(--color-sage) 0%, var(--color-sage-soft) 70%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transition: transform 0.9s var(--ease-out);
+  }
+}
+
+.card__initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--color-sage);
+
+  span {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2rem + 4vw, 5rem);
+    font-weight: 340;
+    color: var(--color-ink);
+    letter-spacing: 0.02em;
+  }
+}
+
+.card__body {
+  display: grid;
+  gap: 4px;
+  padding: 18px 22px 24px;
+}
+
+.card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+  font-weight: 420;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.card__meta {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.card__area {
+  font-weight: 500;
+}
+
+.card__council {
+  font-size: var(--fs-small);
+  color: var(--color-ink);
+  opacity: 0.85;
+}
+
+// ---------- Cortina (curtain) ----------
+// Celular / toque: dados e CTA sempre visíveis (a cortina vira um bloco estático abaixo da foto).
+.card__curtain {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0 0;
+
+  .card__council {
+    display: none;
+  }
+}
+
+.card__bio {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+// Celular / toque: a foto, os dados e o CTA empilhados, sempre visíveis.
+@media (hover: none), (max-width: 1023px) {
+  .card__media {
+    display: contents;
+  }
+  .card__photo {
+    order: 1;
+    margin: 12px 12px 0;
+    border-radius: 999px 999px var(--radius-m) var(--radius-m);
+  }
+  .card__body {
+    order: 2;
+    padding-bottom: 12px;
+  }
+  .card__curtain {
+    order: 3;
+    margin-top: auto;
+    padding: 0 22px 22px;
+  }
+}
+
+// Desktop com mouse: cortina sálvia sobe sobre a foto no hover ou com o foco do teclado.
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .card__curtain {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 2;
+    padding: 22px 18px 18px;
+    background: var(--color-sage);
+    color: var(--color-ink);
+    border-radius: var(--radius-m) var(--radius-m) var(--radius-m) var(--radius-m);
+    opacity: 0;
+    transform: translateY(calc(100% + 4px));
+    transition: transform var(--dur-m) var(--ease-out), opacity var(--dur-s) var(--ease-out);
+
+    .card__council {
+      display: block;
+      font-weight: 600;
+      opacity: 1;
+    }
+  }
+
+  .card__council--static {
+    display: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-4px);
+
+    .card__curtain {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card__photo img {
+      transform: scale(1.045);
+    }
+  }
+}
