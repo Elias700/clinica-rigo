@@ -15,12 +15,13 @@ import { TestimonialsSection } from '../sections/testimonials.section';
 import { LocationSection } from '../sections/location.section';
 import { FaqSection } from '../sections/faq.section';
 import { FinalCtaSection } from '../sections/final-cta.section';
+import { ContactSection } from '../sections/contact.section';
 
 @Component({
   selector: 'app-home',
   imports: [
     CareThreadDirective, HeroSection, ManifestoSection, SpecialtiesSection, LifeStagesSection, TeamSection,
-    OccupationalSection, UltrasoundSection, TestimonialsSection, LocationSection, FaqSection, FinalCtaSection,
+    OccupationalSection, UltrasoundSection, TestimonialsSection, LocationSection, ContactSection, FaqSection, FinalCtaSection,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -35,6 +36,7 @@ import { FinalCtaSection } from '../sections/final-cta.section';
       @defer (hydrate on viewport) { <app-ultrasound /> }
       @defer (hydrate on viewport) { <app-testimonials /> }
       @defer (hydrate on viewport) { <app-location /> }
+      @defer (hydrate on viewport) { <app-contact /> }
       @defer (hydrate on viewport) { <app-faq /> }
       @defer (hydrate on viewport) { <app-final-cta /> }
     </main>

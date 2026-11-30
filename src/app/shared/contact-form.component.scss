@@ -1,0 +1,471 @@
+:host {
+  display: block;
+}
+
+.cf {
+  padding: clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem);
+  border-radius: 32px;
+  background: var(--color-white);
+  box-shadow: 0 2px 4px rgba(46, 58, 52, 0.05), 0 40px 70px -40px rgba(46, 58, 52, 0.45);
+}
+
+// ---------- Progresso ----------
+.cf__progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: rgba(46, 58, 52, 0.55);
+  }
+
+  .is-current,
+  .is-done {
+    color: var(--color-ink);
+  }
+}
+
+.cf__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(46, 58, 52, 0.2);
+  font-size: 0.875rem;
+  transition: background-color var(--dur-m) var(--ease-out), color var(--dur-m) var(--ease-out), border-color var(--dur-m) var(--ease-out);
+
+  .is-current & {
+    border-color: var(--color-sage-deep);
+    background: var(--color-sage-deep);
+    color: var(--color-white);
+  }
+
+  .is-done & {
+    border-color: var(--color-sage);
+    background: var(--color-mist);
+    color: var(--color-sage-deep);
+  }
+}
+
+.cf__step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cf__bar {
+  height: 3px;
+  margin: 1rem 0 1.5rem;
+  border-radius: 3px;
+  background: var(--color-mist);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-sage), var(--color-sage-deep));
+    transition: width 0.6s var(--ease-out);
+  }
+}
+
+.cf__title {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.15;
+  outline: none;
+}
+
+// ---------- Campos ----------
+.cf__fields {
+  display: grid;
+  gap: 1.1rem 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cf__fields > .f:only-child,
+.f--full {
+  grid-column: 1 / -1;
+}
+
+// Etapa 1: os dois campos em coluna única
+.cf__fields[formGroupName='dados'] {
+  grid-template-columns: 1fr;
+}
+
+.f {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.f__label {
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.f__opt {
+  font-weight: 500;
+  color: rgba(46, 58, 52, 0.65);
+}
+
+.f__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  ::ng-deep .ui-icon {
+    position: absolute;
+    left: 14px;
+    color: rgba(46, 58, 52, 0.5);
+    pointer-events: none;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 52px;
+    padding: 0 1rem 0 2.75rem;
+  }
+
+  &--select::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--color-ink);
+    border-bottom: 1.5px solid var(--color-ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  select {
+    padding-right: 2.5rem;
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+}
+
+input[type='text'],
+input[type='tel'],
+select,
+textarea {
+  border: 1px solid rgba(46, 58, 52, 0.22);
+  border-radius: 14px;
+  background: #fdfcf8;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color var(--dur-s) var(--ease-out), box-shadow var(--dur-s) var(--ease-out), background-color var(--dur-s);
+
+  &::placeholder {
+    color: rgba(46, 58, 52, 0.5);
+  }
+
+  &:hover {
+    border-color: rgba(46, 58, 52, 0.4);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-sage-deep);
+    background: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(79, 99, 89, 0.22);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: #a5442f;
+    box-shadow: 0 0 0 3px rgba(165, 68, 47, 0.12);
+  }
+}
+
+textarea {
+  width: 100%;
+  min-height: 104px;
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.f__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: rgba(46, 58, 52, 0.7);
+
+  &--warn {
+    color: var(--color-gold-text);
+    font-weight: 600;
+  }
+}
+
+.f__err {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #a5442f;
+}
+
+// Opções segmentadas (rádios)
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  &--3 {
+    grid-template-columns: 1fr;
+
+    @media (min-width: 480px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.seg__opt {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  > span {
+    display: grid;
+    gap: 0.1rem;
+    min-height: 52px;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(46, 58, 52, 0.22);
+    border-radius: 14px;
+    background: #fdfcf8;
+    transition: border-color var(--dur-s) var(--ease-out), background-color var(--dur-s) var(--ease-out), box-shadow var(--dur-s);
+  }
+
+  strong {
+    font-size: 0.9688rem;
+  }
+
+  small {
+    font-size: 0.8125rem;
+    color: rgba(46, 58, 52, 0.7);
+  }
+
+  &--sm > span {
+    align-content: center;
+    justify-items: center;
+  }
+
+  input:checked + span {
+    border-color: var(--color-sage-deep);
+    background: var(--color-mist);
+    box-shadow: inset 0 0 0 1px var(--color-sage-deep);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--color-sage-deep);
+    outline-offset: 2px;
+  }
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  cursor: pointer;
+
+  input {
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--color-sage-deep);
+    cursor: pointer;
+  }
+}
+
+.cf__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+// ---------- Resumo ----------
+.cf__summary {
+  display: grid;
+  gap: 0;
+  margin: 0 0 0.5rem;
+  border-top: 1px solid var(--color-line);
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  dt {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: rgba(46, 58, 52, 0.7);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.9688rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.cf__edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.cf__link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-sage-deep);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+// ---------- Navegação ----------
+.cf__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.cf__next {
+  margin-left: auto;
+
+  &[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.cf__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---------- Estados ----------
+.cf__status {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2vw, 2rem) 0;
+  text-align: center;
+  outline: none;
+
+  p {
+    max-width: 38ch;
+    color: rgba(46, 58, 52, 0.82);
+  }
+}
+
+.cf__status-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.cf__status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cf__status-icon {
+  color: #a5442f;
+}
+
+.cf__check {
+  width: 92px;
+  height: 92px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  circle {
+    stroke: var(--color-sage);
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    animation: draw 0.8s var(--ease-out) both;
+  }
+
+  path {
+    stroke: var(--color-sage-deep);
+    stroke-width: 4;
+    stroke-dasharray: 1;
+    animation: draw 0.6s var(--ease-out) 0.55s both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
