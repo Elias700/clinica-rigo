@@ -1,42 +1,89 @@
-<footer class="footer">
+<footer class="footer grain">
+  <!-- Faixa de CTA -->
+  <div class="container">
+    <div class="band">
+      <p class="band__title">Agende sua consulta <em>em poucos cliques.</em></p>
+      <app-whatsapp-button place="rodape-faixa" label="Agendar pelo WhatsApp" variant="light" size="lg" />
+    </div>
+  </div>
+
   <div class="container footer__grid">
     <div class="footer__brand">
-      <img src="/marca/logo-horizontal.webp" alt="" width="319" height="128" class="footer__logo" />
+      <img src="/marca/logo-horizontal.webp" alt="{{ site.name }}" width="319" height="128" class="footer__logo" loading="lazy" />
       <p class="footer__tagline">{{ site.tagline }}</p>
-      <app-whatsapp-button place="rodape" label="Agendar pelo WhatsApp" />
+      <p class="footer__about">
+        Clínica multiprofissional em {{ address.area }}: médicos, nutrição e enfermagem trabalhando juntos pela sua saúde.
+      </p>
+      @if (socials.length) {
+        <ul class="footer__social" role="list">
+          @for (s of socials; track s.label) {
+            <li>
+              <a [href]="s.href" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' da clínica (abre em nova aba)'">
+                <app-icon [name]="s.icon" [size]="20" />
+              </a>
+            </li>
+          }
+        </ul>
+      }
     </div>
 
-    <nav class="footer__col" aria-label="Links rápidos">
-      <h2 class="footer__title">Navegação</h2>
+    <nav class="footer__col" aria-labelledby="ft-nav">
+      <h2 class="footer__title" id="ft-nav">Navegação</h2>
       <ul role="list">
         @for (l of links; track l.href) {
           <li><a [href]="'/' + l.href">{{ l.label }}</a></li>
         }
-        <li><a routerLink="/politica-de-privacidade">Política de privacidade</a></li>
+        <li><a href="/#duvidas">Dúvidas frequentes</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer__col" aria-labelledby="ft-areas">
+      <h2 class="footer__title" id="ft-areas">Áreas de atendimento</h2>
+      <ul role="list" class="footer__areas">
+        @for (s of areas; track s.id) {
+          <li><a href="/#equipe" (click)="area(s, $event)">{{ s.name }}</a></li>
+        }
       </ul>
     </nav>
 
     <div class="footer__col">
-      <h2 class="footer__title">Onde estamos</h2>
-      <address>
-        @if (clinic.streetAddress) {
-          {{ clinic.streetAddress }}<br />
+      <h2 class="footer__title">Contato</h2>
+      <ul role="list" class="footer__contact">
+        <li>
+          <app-icon name="pin" [size]="20" />
+          <address>
+            @if (address.street) {
+              {{ address.street }}<br />
+            }
+            {{ address.area }}
+            @if (address.postalCode) {
+              <br />CEP {{ address.postalCode }}
+            }
+          </address>
+        </li>
+        <li>
+          <app-icon name="message" [size]="20" />
+          <a [href]="waUrl" target="_blank" rel="noopener" data-cta="whatsapp-rodape" aria-label="WhatsApp: agendar consulta (abre em nova aba)">WhatsApp: agendar consulta</a>
+        </li>
+        @if (clinic.phone) {
+          <li>
+            <app-icon name="phone" [size]="20" />
+            <a [href]="'tel:+55' + clinic.phone">{{ clinic.phone }}</a>
+          </li>
         }
-        {{ clinic.neighborhood }}, {{ clinic.city }} – {{ clinic.state }}
-        @if (clinic.postalCode) {
-          <br />CEP {{ clinic.postalCode }}
+        @for (h of clinic.openingHours; track h.days) {
+          <li><app-icon name="clock" [size]="20" /><span>{{ h.days }}: {{ h.hours }}</span></li>
         }
-      </address>
-      @for (h of clinic.openingHours; track h.days) {
-        <p class="footer__hours">{{ h.days }}: {{ h.hours }}</p>
-      }
-      @if (clinic.instagram) {
-        <p><a [href]="clinic.instagram" target="_blank" rel="noopener">Instagram</a></p>
-      }
+        <li>
+          <app-icon name="route" [size]="20" />
+          <a [href]="mapsUrl" target="_blank" rel="noopener" aria-label="Como chegar pelo Google Maps (abre em nova aba)">Como chegar</a>
+        </li>
+      </ul>
     </div>
   </div>
 
   <div class="container footer__legal">
+    <p>© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
     @if (hasLegal) {
       <p>
         @if (clinic.technicalDirector; as td) {
@@ -53,6 +100,10 @@
         }
       </p>
     }
-    <p>© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
+    <p><a routerLink="/politica-de-privacidade">Política de privacidade e cookies</a></p>
+  </div>
+
+  <div class="footer__giant" aria-hidden="true">
+    <span [appParallax]="12">{{ site.name }}</span>
   </div>
 </footer>
