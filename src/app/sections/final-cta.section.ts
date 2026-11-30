@@ -7,8 +7,8 @@ import { ACTIVE_TEAM, TeamMember, memberById } from '../core/data/team';
 import { WhatsappButtonComponent } from '../shared/whatsapp-button.component';
 import { AvatarStackComponent } from '../shared/avatar-stack.component';
 
-/** Retratos da colagem final (troque os ids para mudar). */
-const ART = ['nathalia-rigo', 'anderson-barreto', 'larley-araujo'];
+/** Retratos da colagem final (troque os ids para mudar). Centro = maior: Dra. Nathalia; à esquerda, Dra. Lara. */
+const ART = ['lara-rigno', 'nathalia-rigo', 'tiago-xavier'];
 
 /** CTA final de impacto. O fio do cuidado termina aqui (data-thread="end" no botão). */
 @Component({

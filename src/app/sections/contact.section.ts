@@ -70,7 +70,7 @@ import { IconComponent } from '../shared/icon.component';
     </section>
   `,
   styles: `
-    .ct { overflow: clip; }
+    .ct { overflow-x: clip; }
     .ct__blob { top: 10%; right: -10%; width: min(620px, 80vw); height: min(620px, 80vw); }
     .ct__grid { position: relative; z-index: 1; display: grid; gap: var(--space-xl); align-items: start; }
     @media (min-width: 1024px) { .ct__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } .ct__intro { position: sticky; top: calc(var(--header-h) + 2rem); } }

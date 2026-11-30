@@ -4,6 +4,8 @@ import { ACTIVE_TEAM, AreaId, fullName } from '../core/data/team';
 import { SPECIALTIES } from '../core/data/specialties';
 import { WhatsappIconComponent } from './whatsapp-button.component';
 import { IconComponent } from './icon.component';
+import { SelectComponent } from './select.component';
+import { areaOptions, memberOptions } from './select-options';
 
 /**
  * Agendamento rápido: especialidade + profissional (opcional, filtrado pela área) → WhatsApp com a
@@ -11,7 +13,7 @@ import { IconComponent } from './icon.component';
  */
 @Component({
   selector: 'app-quick-booking',
-  imports: [WhatsappIconComponent, IconComponent],
+  imports: [WhatsappIconComponent, IconComponent, SelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="qb" role="group" [attr.aria-labelledby]="uid + '-t'">
@@ -19,28 +21,30 @@ import { IconComponent } from './icon.component';
         <app-icon name="calendar" [size]="20" /> Agende em poucos cliques
       </p>
       <div class="qb__fields">
-        <label class="qb__field">
-          <span class="qb__label">Especialidade</span>
-          <span class="qb__select">
-            <select [value]="area()" (change)="setArea($any($event.target).value)">
-              <option value="">Escolha a área</option>
-              @for (s of specialties; track s.id) {
-                <option [value]="s.id">{{ s.name }}</option>
-              }
-            </select>
-          </span>
-        </label>
-        <label class="qb__field">
-          <span class="qb__label">Profissional (opcional)</span>
-          <span class="qb__select">
-            <select [value]="person()" (change)="person.set($any($event.target).value)">
-              <option value="">Qualquer um</option>
-              @for (m of people(); track m.id) {
-                <option [value]="m.id">{{ m.label }}</option>
-              }
-            </select>
-          </span>
-        </label>
+        <div class="qb__field">
+          <span class="qb__label" [id]="uid + '-a'">Especialidade</span>
+          <app-select
+            [options]="areaOpts"
+            [value]="area()"
+            (valueChange)="setArea($event)"
+            [labelledBy]="uid + '-a'"
+            [inputId]="uid + '-area'"
+            placeholder="Escolha a área"
+            leadingIcon="grid"
+          />
+        </div>
+        <div class="qb__field">
+          <span class="qb__label" [id]="uid + '-p'">Profissional <span class="qb__opt">(opcional)</span></span>
+          <app-select
+            [options]="people()"
+            [value]="person()"
+            (valueChange)="person.set($event)"
+            [labelledBy]="uid + '-p'"
+            [inputId]="uid + '-prof'"
+            placeholder="Qualquer profissional"
+            leadingIcon="users"
+          />
+        </div>
         <a class="btn qb__btn" [href]="href()" target="_blank" rel="noopener" [attr.data-cta]="'whatsapp-' + place()"
           [attr.aria-label]="'Agendar pelo WhatsApp' + summary() + ' (abre em nova aba)'">
           <app-whatsapp-icon [size]="20" />
@@ -57,14 +61,11 @@ export class QuickBookingComponent {
 
   private static n = 0;
   protected readonly uid = `qb${++QuickBookingComponent.n}`;
-  protected readonly specialties = SPECIALTIES;
+  protected readonly areaOpts = areaOptions({ value: '', label: 'Todas as áreas', icon: 'stethoscope' });
   protected readonly area = signal<AreaId | ''>('');
   protected readonly person = signal('');
 
-  protected readonly people = computed(() => {
-    const a = this.area();
-    return ACTIVE_TEAM.filter((m) => !a || m.areas.includes(a)).map((m) => ({ id: m.id, label: `${fullName(m)} · ${m.area}` }));
-  });
+  protected readonly people = computed(() => memberOptions(this.area(), { value: '', label: 'Qualquer profissional', hint: 'A equipe indica o melhor horário' }));
 
   private readonly chosen = computed(() => ACTIVE_TEAM.find((m) => m.id === this.person()));
 

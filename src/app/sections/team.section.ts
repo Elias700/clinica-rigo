@@ -95,15 +95,22 @@ export class TeamSection {
       this.anim.refresh();
       return;
     }
+    // Os cards que ficam continuam no fluxo (só os que saem ficam absolutos) e a altura do grid
+    // transita da antiga para a nova: antes, com `absolute: true`, o grid ficava com altura 0
+    // durante a animação e a seção de baixo subia na tela e descia de novo.
+    gsap.killTweensOf(grid);
+    const before = grid.offsetHeight;
     const state = Flip.getState(cards, { props: 'opacity' });
     this.active.set(area);
     this.cdr.detectChanges(); // aplica o filtro agora, para o Flip medir o estado final
     reset();
+    const after = grid.offsetHeight;
+    gsap.fromTo(grid, { height: before }, { height: after, duration: 0.65, ease: 'out', clearProps: 'height' });
     Flip.from(state, {
       duration: 0.65,
       ease: 'out',
-      absolute: true,
       scale: false,
+      absoluteOnLeave: true,
       onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: 'out', stagger: 0.04 }),
       onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.25 }),
       onComplete: () => this.anim.refresh(),

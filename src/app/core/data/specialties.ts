@@ -99,7 +99,7 @@ export const LIFE_STAGES: LifeStage[] = [
   },
   {
     id: 'adulta', title: 'Vida adulta', text: 'Prevenção, exames e acompanhamento para o dia a dia, com várias áreas no mesmo lugar.',
-    memberId: 'isabela-oliveira',
+    memberId: 'nathalia-rigo',
   },
   {
     id: 'trabalho', title: 'Trabalho', text: 'A saúde de quem trabalha, com medicina do trabalho e apoio às empresas.',

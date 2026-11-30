@@ -9,9 +9,12 @@ import { WhatsappButtonComponent } from '../shared/whatsapp-button.component';
 import { QuickBookingComponent } from '../shared/quick-booking.component';
 import { AvatarStackComponent } from '../shared/avatar-stack.component';
 
-/** Colagem do hero (retratos padronizados). Troque os ids para mudar quem aparece. */
-const MAIN = 'tiago-xavier';
-const SIDE = ['isabela-oliveira', 'mirtes-castro'];
+/**
+ * Colagem do hero (retratos padronizados). Troque os ids para mudar quem aparece.
+ * Destaque para a Dra. Nathalia Rigo (card principal) e a Dra. Lara Rigno (card lateral maior).
+ */
+const MAIN = 'nathalia-rigo';
+const SIDE = ['lara-rigno', 'tiago-xavier'];
 
 @Component({
   selector: 'app-hero',

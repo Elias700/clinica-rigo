@@ -164,8 +164,9 @@ async function ogImage() {
   const W = 1200, H = 630;
   const logo = await sharp(path.join(PUB, 'logo-rigo-1-transparente.png')).trim({ threshold: 10 })
     .resize({ height: 430 }).png().toBuffer();
-  const p1 = await sharp(path.join(PUB, 'dra.isabela-oliveira.png')).resize({ height: 560 }).png().toBuffer();
-  const p2 = await sharp(path.join(PUB, 'dr.Tiago-xavier.png')).resize({ height: 600 }).png().toBuffer();
+  // Dra. Lara Rigno e Dra. Nathalia Rigo em destaque (arquivos vindos do mapeamento pelo nome)
+  const p1 = await sharp(path.join(PUB, TEAM_PHOTOS['lara-rigno'])).resize({ height: 560 }).png().toBuffer();
+  const p2 = await sharp(path.join(PUB, TEAM_PHOTOS['nathalia-rigo'])).resize({ height: 600 }).png().toBuffer();
   const arc = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
     <circle cx="930" cy="330" r="300" fill="#92A49B" fill-opacity="0.28"/>
     <path d="M40 560 C 260 470, 420 620, 640 520 S 1000 380, 1220 470" fill="none" stroke="#D0C396" stroke-width="2" stroke-opacity="0.8"/>
@@ -184,8 +185,13 @@ async function ogImage() {
   console.log('og-image ok');
 }
 
-await team();
-await clinic();
-await logos();
-await favicons();
-await ogImage();
+// npm run images            → tudo
+// npm run images -- og      → só a imagem de compartilhamento (og-image.jpg)
+const only = process.argv[2];
+if (!only) {
+  await team();
+  await clinic();
+  await logos();
+  await favicons();
+}
+if (!only || only === 'og') await ogImage();

@@ -106,34 +106,33 @@
               </fieldset>
 
               <div class="f">
-                <label class="f__label" for="cf-area">Especialidade</label>
-                <div class="f__control f__control--select">
-                  <app-icon name="grid" [size]="20" />
-                  <select id="cf-area" formControlName="area"
-                    [attr.aria-invalid]="bad('atendimento.area') ? 'true' : null" [attr.aria-describedby]="describedBy('atendimento.area')">
-                    <option value="" disabled>Selecione</option>
-                    @for (s of specialties; track s.id) {
-                      <option [value]="s.id">{{ s.name }}</option>
-                    }
-                    <option value="orientacao">Ainda não sei (quero orientação)</option>
-                  </select>
-                </div>
+                <span class="f__label" id="cf-area-label">Especialidade</span>
+                <app-select
+                  inputId="cf-area"
+                  formControlName="area"
+                  [options]="areaOpts"
+                  labelledBy="cf-area-label"
+                  placeholder="Escolha a especialidade"
+                  leadingIcon="grid"
+                  [invalid]="bad('atendimento.area')"
+                  [describedBy]="describedBy('atendimento.area')"
+                />
                 @if (bad('atendimento.area')) {
                   <p class="f__err" [id]="errId('atendimento.area')"><app-icon name="alert" [size]="16" /> {{ error('atendimento.area') }}</p>
                 }
               </div>
 
               <div class="f">
-                <label class="f__label" for="cf-prof">Profissional <span class="f__opt">(opcional)</span></label>
-                <div class="f__control f__control--select">
-                  <app-icon name="users" [size]="20" />
-                  <select id="cf-prof" formControlName="professional" aria-describedby="cf-prof-hint">
-                    <option value="">Qualquer profissional</option>
-                    @for (p of professionals(); track p.id) {
-                      <option [value]="p.id">{{ p.label }}</option>
-                    }
-                  </select>
-                </div>
+                <span class="f__label" id="cf-prof-label">Profissional <span class="f__opt">(opcional)</span></span>
+                <app-select
+                  inputId="cf-prof"
+                  formControlName="professional"
+                  [options]="professionals()"
+                  labelledBy="cf-prof-label"
+                  describedBy="cf-prof-hint"
+                  placeholder="Qualquer profissional"
+                  leadingIcon="users"
+                />
                 <p class="f__hint" id="cf-prof-hint">A lista mostra quem atende na especialidade escolhida.</p>
               </div>
 

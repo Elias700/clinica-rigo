@@ -7,6 +7,8 @@ import { ACTIVE_TEAM, AreaId, fullName } from '../core/data/team';
 import { SPECIALTIES } from '../core/data/specialties';
 import { IconComponent } from './icon.component';
 import { WhatsappIconComponent } from './whatsapp-button.component';
+import { SelectComponent } from './select.component';
+import { areaOptions, memberOptions } from './select-options';
 
 /** (71) 99999-9999 ou (71) 3333-3333 enquanto digita. */
 export function maskPhone(raw: string): string {
@@ -47,7 +49,7 @@ const STEPS: { key: StepKey; label: string }[] = [
  */
 @Component({
   selector: 'app-contact-form',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, WhatsappIconComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, WhatsappIconComponent, SelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss',
@@ -60,7 +62,10 @@ export class ContactFormComponent {
   private readonly stepHeading = viewChild<ElementRef<HTMLElement>>('stepHeading');
 
   protected readonly steps = STEPS;
-  protected readonly specialties = SPECIALTIES;
+  protected readonly areaOpts = [
+    ...areaOptions(),
+    { value: 'orientacao', label: 'Ainda não sei', hint: 'A equipe ajuda a escolher o atendimento', icon: 'stethoscope' as const },
+  ];
   protected readonly typeOptions: { value: ContactType; label: string; hint: string }[] = [
     { value: 'consulta', label: 'Consulta', hint: 'Atendimento com um profissional' },
     { value: 'exame', label: 'Exame', hint: 'Ultrassonografia e ecocardiografia' },
@@ -98,10 +103,9 @@ export class ContactFormComponent {
   protected readonly waUrl = signal('');
 
   private readonly areaValue = toSignal(this.form.controls.atendimento.controls.area.valueChanges, { initialValue: '' as AreaId | 'orientacao' | '' });
-  protected readonly professionals = computed(() => {
-    const a = this.areaValue();
-    return ACTIVE_TEAM.filter((m) => !a || a === 'orientacao' || m.areas.includes(a)).map((m) => ({ id: m.id, label: `${fullName(m)} · ${m.area}` }));
-  });
+  protected readonly professionals = computed(() =>
+    memberOptions(this.areaValue() ?? '', { value: '', label: 'Qualquer profissional', hint: 'A equipe indica o melhor horário' }),
+  );
 
   constructor() {
     const at = this.form.controls.atendimento.controls;

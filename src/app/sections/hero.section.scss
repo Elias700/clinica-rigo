@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  overflow: hidden;
+  // só corta na horizontal: o painel do select pode passar da borda de baixo
+  overflow-x: clip;
   padding-top: calc(var(--header-h) + clamp(1.5rem, 0.5rem + 3vw, 3.5rem));
   padding-bottom: clamp(3.5rem, 2rem + 4vw, 6rem);
   background:
@@ -206,9 +207,9 @@
 }
 
 .hc--s1 {
-  top: 4%;
+  top: 2%;
   left: 0;
-  width: 37%;
+  width: 40%;
   z-index: 1;
 }
 
@@ -443,7 +444,7 @@
   }
 
   .hc--s1 {
-    width: 40%;
+    width: 43%;
   }
 
   .hc--s2 {
