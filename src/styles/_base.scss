@@ -241,3 +241,135 @@ textarea {
   color: var(--color-sage);
   pointer-events: none;
 }
+
+// ======================= v2: padrão visual =======================
+
+// Itálico dos títulos: sálvia profunda no claro, dourado no escuro
+.display em,
+.h2 em {
+  color: var(--color-sage-deep);
+}
+
+.section--dark .display em,
+.section--dark .h2 em,
+.on-dark .h2 em {
+  color: var(--color-gold);
+}
+
+.section--mist {
+  background: var(--color-mist);
+}
+
+.section--cream {
+  background: var(--color-bg);
+}
+
+// Grão sutil nas seções escuras (SVG inline, sem requisição)
+.grain {
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+// Formas orgânicas translúcidas (decorativas)
+.blob {
+  position: absolute;
+  z-index: 0;
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+  pointer-events: none;
+  filter: blur(2px);
+
+  &--sage {
+    background: radial-gradient(closest-side, rgba(146, 164, 155, 0.34), rgba(146, 164, 155, 0));
+  }
+
+  &--gold {
+    background: radial-gradient(closest-side, rgba(208, 195, 150, 0.4), rgba(208, 195, 150, 0));
+  }
+}
+
+// Cabeçalho de seção: título à esquerda, texto de apoio à direita
+.sec-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-s) var(--space-xl);
+  align-items: end;
+  margin-bottom: var(--space-l);
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .lead {
+    max-width: 46ch;
+    color: rgba(46, 58, 52, 0.82);
+  }
+}
+
+.section--dark .sec-head .lead {
+  color: rgba(245, 242, 230, 0.8);
+}
+
+// Chips
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-s) var(--ease-out), border-color var(--dur-s) var(--ease-out), color var(--dur-s) var(--ease-out);
+}
+
+a.chip,
+button.chip {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  a.chip:hover,
+  button.chip:hover {
+    border-color: var(--color-sage-deep);
+  }
+}
+
+// Lista de ícones finos (um estilo único de linha em todo o site)
+.icon-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Grids de seção: colunas nunca se alargam pelo conteúdo (carrosséis, textos sem quebra)
+.us__grid,
+.ct__grid,
+.occ__grid,
+.loc__grid,
+.final__grid,
+.hero__grid,
+.faq__grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  > * {
+    min-width: 0;
+  }
+}

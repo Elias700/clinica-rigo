@@ -24,17 +24,30 @@
 // Segurança: depois que as animações iniciam, o serviço adiciona .anim-ready.
 // Se algo falhar, o script inline remove .js-anim após alguns segundos.
 
-@media print {
-  .js-anim [data-reveal],
-  .js-anim [data-reveal] > *,
+// Impressão e "captura de página inteira" (DevTools/extensões esticam a janela até a altura da
+// página e fotografam sem rolar): tudo no estado final, sem depender do scroll.
+// Nenhuma tela real tem 2600px de altura útil; a regra é só CSS, vale antes do JS rodar.
+@mixin final-state {
+  .js-anim [data-reveal]:not([data-reveal='children']),
+  .js-anim [data-reveal='children'] > *,
   .js-anim [data-split],
   .js-anim [data-mask],
-  .js-anim [data-organic-mask] {
+  .js-anim [data-organic-mask],
+  .js-anim [data-split] *,
+  .js-anim .hl-word {
     opacity: 1 !important;
     visibility: visible !important;
     clip-path: none !important;
     transform: none !important;
   }
+}
+
+@media (min-height: 2600px) {
+  @include final-state;
+}
+
+@media print {
+  @include final-state;
 
   .site-header,
   .wa-fab,
